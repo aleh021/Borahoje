@@ -58,4 +58,68 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#050508;color:#fff;ov
 </div>
 <div class="mt-6 rounded-[24px] bg-gradient-to-br from-[#1A1A22] to-[#0F0F16] border border-white/10 p-4 flex items-center gap-3">
 <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-500 to-green-500 flex items-center justify-center text-2xl shrink-0">🎄</div>
-<div>
+<div><div><p class="font-black text-[16px] leading-tight">Natal em Macapá</p><p class="text-zinc-400 text-[12px] mt-0.5">Programação oficial de fim de ano.</p></div>
+<button onclick="filtrarCat('Natal')" class="ml-auto text-[11px] font-bold bg-white text-black px-3 py-1.5 rounded-full shrink-0">Ver →</button>
+</div>
+<div class="mt-6 bg-white/5 border border-white/10 rounded-[20px] p-4"><p class="text-[12px] leading-relaxed text-zinc-400"><b class="text-white">Aviso:</b> O BoraHoje AP divulga informações de lugares e eventos. Preços, horários e atendimento são de responsabilidade exclusiva do estabelecimento ou organizador. Confirme antes de ir.</p></div>
+<div class="mt-6 bg-[#121218] border border-white/10 rounded-[24px] p-5"><h3 class="font-extrabold text-[16px]">Reclame Aqui</h3><p class="text-zinc-400 text-[13px] mt-1">Encontrou algum erro no site? Fala com a gente.</p><a href="mailto:alerrandros992@gmail.com?subject=Reclamação sobre o site BoraHoje AP" class="block mt-4 bg-white text-black text-center font-extrabold py-3 rounded-2xl text-sm">Enviar por e-mail</a></div>
+<div class="mt-6 rounded-[28px] bg-white text-black p-5"><h3 class="font-black text-xl">Quer lotar seu evento?</h3><p class="text-zinc-500 text-[13px] mt-1">Seu evento no topo, com foto e WhatsApp.</p><div class="grid grid-cols-2 gap-3 mt-4"><div class="bg-zinc-100 rounded-2xl p-4"><p class="text-[11px] font-bold text-pink-600">DESTAQUE</p><p class="text-2xl font-black mt-1">R$ 30</p><a href="https://wa.me/5596984164321?text=Quero%20DESTAQUE%20R$30" class="block mt-3 bg-black text-white text-center text-[12px] font-extrabold py-2.5 rounded-xl">Quero Destaque</a></div><div class="bg-zinc-100 rounded-2xl p-4"><p class="text-[11px] font-bold text-purple-600">COMÉRCIO</p><p class="text-2xl font-black mt-1">R$ 100</p><a href="https://wa.me/5596984164321?text=Quero%20anunciar%20R$100" class="block mt-3 bg-gradient-to-r from-pink-500 to-purple-500 text-white text-center text-[12px] font-extrabold py-2.5 rounded-xl">Anunciar Loja</a></div></div></div>
+<p class="text-center text-[11px] text-zinc-500 mt-6">© 2026 BoraHoje AP • Macapá • Santana • Amapá<br>@borahojeap</p>
+</div>
+<div class="fixed bottom-0 left-0 right-0 bg-[#0A0A0F]/95 backdrop-blur-xl border-t border-white/10 z-20"><div class="max-w-md mx-auto flex justify-around py-3">
+<button onclick="filtrarCat('')" class="flex flex-col items-center"><span class="text-xl">🏠</span><span class="text-[10px] font-extrabold">Início</span></button>
+<button onclick="document.getElementById('busca').focus()" class="flex flex-col items-center text-zinc-400"><span class="text-xl">🔍</span><span class="text-[10px] font-bold">Buscar</span></button>
+<a href="https://wa.me/5596984164321?text=Quero%20criar%20um%20rolê" class="flex flex-col items-center -mt-6"><span class="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center text-xl border-4 border-[#0A0A0F]">+</span><span class="text-[10px] font-bold">Criar</span></a>
+<button onclick="filtrarCat('Mercado')" class="flex flex-col items-center text-zinc-400"><span class="text-xl">🛒</span><span class="text-[10px] font-bold">Mercados</span></button>
+<button onclick="filtrarCat('Natal')" class="flex flex-col items-center text-zinc-400"><span class="text-xl">🎄</span><span class="text-[10px] font-bold">Natal</span></button>
+</div></div><script>
+const neve=document.getElementById('neve');
+for(let i=0;i<40;i++){let s=document.createElement('div');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*12)+'px';s.style.opacity=.6;s.style.animationDuration=(4+Math.random()*5)+'s';s.style.animationDelay=(Math.random()*4)+'s';neve.appendChild(s);}
+const dias=["DOMINGO","SEGUNDA","TERÇA","QUARTA","QUINTA","SEXTA","SÁBADO"];
+document.getElementById('diaHoje').textContent=dias[new Date().getDay()]+" • HOJE • MACAPÁ";
+let catAtual="";
+function mapa(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);}
+const R=[
+["Sextou Natalino - Mercado Central","Natal","Mercado Central • Macapá","FONTE: PREFEITURA • GRÁTIS","Prefeitura de Macapá. Sextas de dezembro, Samba no Tom e DJ Geleia.","Mercado Central Macapá AP","🎅"],
+["Cantata Natalina - Prefeitura","Natal","Av. FAB • Macapá","FONTE: PREFEITURA • GRÁTIS","Acendimento das luzes e Cantata Natalina.","Prefeitura de Macapá Av FAB","🎄"],
+["Feira Natalina do Empreendedor","Natal","Feira da Galibis • Buritizal","FONTE: PREFEITURA • GRÁTIS","2ª edição, empreendedores locais.","Feira da Galibis Macapá","🛍️"],
+["Parque Meio do Mundo","Família","Jardim Marco Zero • Macapá","LUGAR FIXO • GRÁTIS","Área verde e praça de alimentação.","Parque Meio do Mundo Macapá","🌳"],
+["Fortaleza de São José","Lugar","Rua Cândido Mendes, 1611 • Centro","LUGAR FIXO","Patrimônio histórico, vista do Rio Amazonas.","Fortaleza de São José de Macapá","🏰"],
+["Mercado Central","Lugar","Centro • Macapá","LUGAR FIXO","Tacacá, peixe na brasa e artesanato.","Mercado Central Macapá AP","🥬"],
+["Museu Sacaca","Família","Av. Feliciano Coelho, 1509 • Trem","LUGAR FIXO","Cultura amazônica.","Museu Sacaca Macapá","🏛️"],
+["Orla + Trapiche Eliezer Levy","Lugar","Orla • Santa Inês","LUGAR FIXO","Pôr do sol no Rio Amazonas.","Trapiche Eliezer Levy Macapá","🌅"],
+["Assaí - Zona Norte","Mercado","Rua Tancredo Neves, 528","7h às 22h","Atacarejo com açougue e hortifrúti.","Assaí Atacadista Macapá Zona Norte Rua Tancredo Neves 528","🛒"],
+["Assaí - Zona Sul","Mercado","Rod. Josmar Chaves Pinto, 03","7h às 22h","Atacarejo perto do Garden Shopping.","Assaí Atacadista Macapá Zona Sul Rodovia Josmar Chaves Pinto","🛒"],
+["Assaí - Marco Zero","Mercado","Marco Zero • Macapá","7h às 22h","Unidade central.","Assaí Atacadista Macapá Marco Zero","🛒"],
+["Assaí - Santana","Mercado","Santana • Amapá","7h às 22h","Unidade em Santana.","Assaí Atacadista Santana Amapá","🛒"],
+["Bem Nosso Atacarejo","Mercado","Rod. Duca Serra, 1741 • Cabralzinho","7h às 21h","É meu, é seu, é Bem Nosso.","Bem Nosso Atacarejo Rodovia Duca Serra 1741 Macapá","🛒"],
+["Bem Nosso - Santana","Mercado","Santana • Amapá","7h às 21h","Unidade em Santana.","Bem Nosso Atacarejo Santana Amapá","🛒"],
+["Menino Jesus - Buritizal","Mercado","Rua Hildemar Maia, 2485 • Buritizal","ABERTO","Supermercado tradicional.","Supermercado Menino Jesus Rua Hildemar Maia 2485 Macapá","🛒"],
+["Menino Jesus - Marabaixo","Mercado","Rod. Duca Serra, 1901 • Marabaixo","ABERTO","Unidade na Duca Serra.","Supermercado Menino Jesus Rodovia Duca Serra 1901 Macapá","🛒"],
+["Menino Jesus - Zona Norte","Mercado","Zona Norte • Macapá","ABERTO","Unidade Zona Norte.","Supermercado Menino Jesus Macapá Zona Norte","🛒"],
+["Atacadão - Zona Norte","Mercado","Rod. BR-156, 2438 • Boné Azul","ABERTO","Atacadão na BR-156.","Atacadão Macapá BR 156 Boné Azul","🛒"],
+["Atacadão - Zona Sul","Mercado","Zona Sul • Macapá","ABERTO","Atacadão na Zona Sul.","Atacadão Macapá Zona Sul","🛒"],
+["Supermercado Fortaleza","Mercado","Macapá • Centro","ABERTO","Rede tradicional.","Supermercado Fortaleza Macapá","🛒"],
+["Supermercado Santa Lúcia","Mercado","Rua Jovino Dinoá • Trem","ABERTO","36 anos em Macapá.","Supermercado Santa Lúcia Macapá Rua Jovino Dinoá","🛒"],
+["Amapá Garden Shopping","Lugar","Rod. Josmar Chaves Pinto • Macapá","ABERTO","Shopping com praça de alimentação e cinema.","Amapá Garden Shopping Macapá","🛍️"]
+];
+document.getElementById('totalLugares').textContent=R.length+" lugares";
+function card(r){
+let b=`<a href="${mapa(r[5])}" target="_blank" class="block mt-3 bg-white text-black text-center font-extrabold py-3 rounded-2xl text-sm">📍 Como chegar no mapa</a>`;
+if(r[1]!=="Mercado"){b=`<a href="https://wa.me/5596984164321?text=Quero%20ir%20no%20${encodeURIComponent(r[0])}" class="block mt-3 bg-white text-black text-center font-extrabold py-3 rounded-2xl text-sm">💬 Quero ir - WhatsApp</a>`+b;}
+return `<div class="bg-[#15151D] rounded-[24px] overflow-hidden border border-white/10"><div class="bg-gradient-to-br from-pink-600 via-purple-600 to-blue-600 h-[130px] flex items-center justify-center relative"><span class="text-[60px]">${r[6]}</span><span class="absolute top-3 left-3 bg-black/70 text-white text-[10px] font-extrabold px-3 py-1.5 rounded-full">${r[3]}</span></div><div class="p-4"><h4 class="font-black text-[17px] leading-tight">${r[0]}</h4><p class="text-[13px] text-zinc-400 mt-1">${r[4]}</p><p class="text-[12px] text-zinc-500 mt-2">📍 ${r[2]}</p>${b}</div></div>`;
+}
+function render(){
+let termo=document.getElementById('busca').value.toLowerCase();
+let f=R.filter(r=>(catAtual===""||r[1]===catAtual)&&(r[0].toLowerCase().includes(termo)||r[2].toLowerCase().includes(termo)));
+document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+let el=document.getElementById(catAtual===""?'c-all':'c-'+catAtual); if(el) el.classList.add('active');
+document.getElementById('lista').innerHTML=f.map(card).join('');
+document.getElementById('vazio').classList.toggle('hidden',f.length>0);
+}
+function filtrar(){render();}
+function filtrarCat(c){catAtual=c;render();}
+render();
+</script>
+</body>
+</html>
