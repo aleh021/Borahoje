@@ -210,3 +210,22 @@ let renderOriginal=render;
 render=function(){renderOriginal();setTimeout(porFotos,50);};
 setTimeout(porFotos,800);
 </script>
+<script>
+function fotoParque(){
+document.querySelectorAll('#lista > div').forEach(card=>{
+let t=card.querySelector('h4')?.innerText||"";
+if(t.includes("Parque Meio")){
+let topo=card.querySelector('div');
+if(!topo) return;
+let emoji=topo.querySelector('span');
+if(emoji) emoji.style.display='none';
+topo.style.backgroundImage="url(https://festivaldascataratas.com/wp-content/uploads/2026/05/Parque-Meio-do-Mundo-SindeturAP.jpg)";
+topo.style.backgroundSize='cover';
+topo.style.backgroundPosition='center';
+}
+});
+}
+let r2=render;
+render=function(){r2();setTimeout(fotoParque,50);};
+setTimeout(fotoParque,800);
+</script>
