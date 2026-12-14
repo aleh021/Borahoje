@@ -3,161 +3,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BoraHoje AP — O que tem hoje no Amapá?</title>
+<title>BoraHoje AP — Bora fazer o quê?</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-body{font-family:'Plus Jakarta Sans',sans-serif;background:#0A0A0B;color:#fff}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#050508;color:#fff}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .card{animation:fadeUp .4s ease both}
-.chip.active{background:#fff;color:#000!important}
+.chip.active{background:#fff!important;color:#000!important}
 .no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}
-.story{transition:.2s}.story:active{transform:scale(.9)}
+.neon{box-shadow:0 0 40px rgba(236,72,153,.35),0 0 80px rgba(59,130,246,.2)}
+.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15)}
 </style>
 </head>
 <body>
+<div class="max-w-md mx-auto px-4 pb-28 relative">
 
-<!-- TOPO PRETO PREMIUM -->
-<header class="sticky top-0 z-30 bg-[#0A0A0B]/95 backdrop-blur-xl border-b border-white/10">
-<div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
-<div class="flex items-center gap-3">
-<div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 via-purple-500 to-blue-500 flex items-center justify-center text-xl shadow-lg shadow-purple-500/30">🔥</div>
-<div><h1 class="font-extrabold text-[19px] leading-none">BoraHoje <span class="bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">AP</span></h1><p class="text-[11px] text-zinc-400 mt-0.5">📍 Santana • Macapá • Hoje</p></div>
+<!-- FUNDO NEON -->
+<div class="fixed inset-0 pointer-events-none z-0"><div class="absolute -top-20 -right-20 w-72 h-72 bg-pink-600/40 rounded-full blur-[90px]"></div><div class="absolute top-[500px] -left-20 w-72 h-72 bg-blue-600/40 rounded-full blur-[90px]"></div><div class="absolute bottom-0 right-0 w-64 h-64 bg-purple-600/30 rounded-full blur-[90px]"></div></div>
+
+<div class="relative z-10">
+<!-- TOPO IGUAL A FOTO -->
+<div class="flex items-center justify-between pt-4">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-400 via-pink-500 to-purple-600 flex items-center justify-center text-2xl neon">🔥</div>
+<div class="text-[20px] font-black leading-none">Bora<span class="text-pink-500">Hoje</span> <span class="text-[10px] bg-gradient-to-r from-pink-500 to-blue-500 px-1.5 py-0.5 rounded-md align-middle">AP</span></div>
 </div>
-<a href="https://wa.me/5596984164321?text=Quero%20criar%20um%20rolê" class="bg-white text-black text-[13px] font-extrabold px-4 py-2.5 rounded-full active:scale-95 transition">+ Criar</a>
-</div>
-</header>
-
-<div class="max-w-md mx-auto px-4 pb-28">
-
-<!-- ABAS QUE ABREM DE VERDADE -->
-<div class="flex gap-3 mt-4 overflow-x-auto no-scrollbar py-1">
-<button onclick="filtrarCat('')" class="text-center shrink-0"><div class="w-[62px] h-[62px] rounded-full p-[3px] bg-gradient-to-tr from-pink-500 to-orange-400"><div class="w-full h-full bg-[#1A1A1D] rounded-full flex items-center justify-center text-2xl">🏠</div></div><p class="text-[10px] font-bold mt-1">Todos</p></button>
-<button onclick="filtrarCat('Natal')" class="text-center shrink-0"><div class="w-[62px] h-[62px] rounded-full p-[3px] bg-gradient-to-tr from-green-400 to-red-400"><div class="w-full h-full bg-[#1A1A1D] rounded-full flex items-center justify-center text-2xl">🎄</div></div><p class="text-[10px] font-bold mt-1">Natal</p></button>
-<button onclick="filtrarCat('Show')" class="text-center shrink-0"><div class="w-[62px] h-[62px] rounded-full p-[3px] bg-gradient-to-tr from-purple-500 to-pink-500"><div class="w-full h-full bg-[#1A1A1D] rounded-full flex items-center justify-center text-2xl">🎤</div></div><p class="text-[10px] font-bold mt-1">Shows</p></button>
-<button onclick="filtrarCat('Mercado')" class="text-center shrink-0"><div class="w-[62px] h-[62px] rounded-full p-[3px] bg-gradient-to-tr from-yellow-400 to-orange-500"><div class="w-full h-full bg-[#1A1A1D] rounded-full flex items-center justify-center text-2xl">🛒</div></div><p class="text-[10px] font-bold mt-1">Mercados</p></button>
-<button onclick="filtrarCat('Família')" class="text-center shrink-0"><div class="w-[62px] h-[62px] rounded-full p-[3px] bg-gradient-to-tr from-blue-500 to-cyan-400"><div class="w-full h-full bg-[#1A1A1D] rounded-full flex items-center justify-center text-2xl">👨‍👩‍👧</div></div><p class="text-[10px] font-bold mt-1">Família</p></button>
-<button onclick="filtrarCat('Grátis')" class="text-center shrink-0"><div class="w-[62px] h-[62px] rounded-full p-[3px] bg-gradient-to-tr from-emerald-400 to-teal-400"><div class="w-full h-full bg-[#1A1A1D] rounded-full flex items-center justify-center text-2xl">🆓</div></div><p class="text-[10px] font-bold mt-1">Grátis</p></button>
+<div class="relative"><span class="text-xl">🔔</span><span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-pink-500 rounded-full border-2 border-black"></span></div>
 </div>
 
-<!-- HERO -->
-<div class="mt-4 rounded-[28px] p-5 text-white relative overflow-hidden bg-gradient-to-br from-violet-600 via-pink-500 to-orange-400 shadow-xl shadow-pink-500/20">
-<p class="text-[11px] font-bold bg-black/30 inline-block px-3 py-1 rounded-full">✨ HOJE • MACAPÁ + SANTANA • VERIFICADO</p>
-<h2 class="text-[28px] font-extrabold leading-[1.05] mt-3">O que tem pra<br>fazer hoje?</h2>
-<p class="text-white/80 text-[13px] mt-2">Rolês, Natal, feiras e mercados em Macapá.</p>
-<div class="mt-4 bg-white rounded-2xl flex items-center px-4 py-3"><span>🔍</span><input id="busca" oninput="filtrar()" placeholder="Buscar show, mercado, rolê..." class="w-full ml-2 outline-none text-black text-sm font-medium"></div>
+<!-- BORA FAZER O QUE? -->
+<div class="mt-5 flex items-start justify-between">
+<div>
+<p class="text-[11px] font-bold tracking-widest text-pink-400">SEXTA • HOJE</p>
+<h1 class="text-[28px] font-black leading-[1.05] mt-1">Bora fazer<br>o quê?</h1>
+</div>
+<div class="glass rounded-2xl px-3 py-2 flex items-center gap-2 shrink-0">
+<span class="text-xl">🔥</span><div><p class="text-[11px] font-extrabold leading-none">Hoje tem</p><p class="text-[13px] font-black text-pink-400 leading-none mt-0.5">32 rolês</p></div><span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+</div>
 </div>
 
-<!-- FILTROS -->
+<!-- BUSCA -->
+<div class="mt-4 bg-white rounded-2xl flex items-center px-4 py-3.5 shadow-xl"><span>🔍</span><input id="busca" oninput="filtrar()" placeholder="Buscar rolê, mercado, evento..." class="w-full ml-2 outline-none text-black text-sm font-medium"></div>
+
+<!-- FILTROS IGUAL FOTO -->
 <div class="flex gap-2 mt-4 overflow-x-auto no-scrollbar">
-<button onclick="filtrarCat('')" id="c-all" class="chip active shrink-0 bg-zinc-800 text-white text-xs font-bold px-4 py-2.5 rounded-full">Todos</button>
-<button onclick="filtrarCat('Natal')" id="c-Natal" class="chip shrink-0 bg-zinc-800 text-white text-xs font-bold px-4 py-2.5 rounded-full">🎄 Natal</button>
-<button onclick="filtrarCat('Show')" id="c-Show" class="chip shrink-0 bg-zinc-800 text-white text-xs font-bold px-4 py-2.5 rounded-full">🎤 Shows</button>
-<button onclick="filtrarCat('Mercado')" id="c-Mercado" class="chip shrink-0 bg-zinc-800 text-white text-xs font-bold px-4 py-2.5 rounded-full">🛒 Mercados</button>
-<button onclick="filtrarCat('Família')" id="c-Família" class="chip shrink-0 bg-zinc-800 text-white text-xs font-bold px-4 py-2.5 rounded-full">👨‍👩‍👧 Família</button>
+<button onclick="filtrarCat('')" id="c-all" class="chip active shrink-0 bg-white text-black text-xs font-extrabold px-4 py-2.5 rounded-full flex items-center gap-1">🔥 Tudo</button>
+<button onclick="filtrarCat('Mercado')" id="c-Mercado" class="chip shrink-0 glass text-white text-xs font-bold px-4 py-2.5 rounded-full">🛒 Mercados</button>
+<button onclick="filtrarCat('Role')" id="c-Role" class="chip shrink-0 glass text-white text-xs font-bold px-4 py-2.5 rounded-full">🎵 Rolês</button>
+<button onclick="filtrarCat('Natal')" id="c-Natal" class="chip shrink-0 glass text-white text-xs font-bold px-4 py-2.5 rounded-full">🎄 Natal</button>
+<button onclick="filtrarCat('Família')" id="c-Família" class="chip shrink-0 glass text-white text-xs font-bold px-4 py-2.5 rounded-full">👨‍👩‍👧 Família</button>
 </div>
 
-<!-- LISTA -->
-<h3 class="font-extrabold text-[17px] mt-6">🔥 Rolando hoje em Macapá</h3>
+<!-- ABAS REDONDAS -->
+<div class="flex gap-3 mt-5 overflow-x-auto no-scrollbar py-1">
+<button onclick="filtrarCat('')" class="text-center shrink-0"><div class="w-[58px] h-[58px] rounded-full p-[2px] bg-gradient-to-tr from-pink-500 to-orange-400"><div class="w-full h-full bg-[#121218] rounded-full flex items-center justify-center text-2xl">🏠</div></div><p class="text-[10px] font-bold mt-1">Todos</p></button>
+<button onclick="filtrarCat('Natal')" class="text-center shrink-0"><div class="w-[58px] h-[58px] rounded-full p-[2px] bg-gradient-to-tr from-green-400 to-red-400"><div class="w-full h-full bg-[#121218] rounded-full flex items-center justify-center text-2xl">🎄</div></div><p class="text-[10px] font-bold mt-1">Natal</p></button>
+<button onclick="filtrarCat('Role')" class="text-center shrink-0"><div class="w-[58px] h-[58px] rounded-full p-[2px] bg-gradient-to-tr from-purple-500 to-pink-500"><div class="w-full h-full bg-[#121218] rounded-full flex items-center justify-center text-2xl">🎤</div></div><p class="text-[10px] font-bold mt-1">Shows</p></button>
+<button onclick="filtrarCat('Mercado')" class="text-center shrink-0"><div class="w-[58px] h-[58px] rounded-full p-[2px] bg-gradient-to-tr from-yellow-400 to-orange-500"><div class="w-full h-full bg-[#121218] rounded-full flex items-center justify-center text-2xl">🛒</div></div><p class="text-[10px] font-bold mt-1">Mercados</p></button>
+<button onclick="filtrarCat('Família')" class="text-center shrink-0"><div class="w-[58px] h-[58px] rounded-full p-[2px] bg-gradient-to-tr from-blue-500 to-cyan-400"><div class="w-full h-full bg-[#121218] rounded-full flex items-center justify-center text-2xl">👨‍👩‍👧</div></div><p class="text-[10px] font-bold mt-1">Família</p></button>
+</div>
+
+<!-- LISTA COM FOTO -->
+<h3 class="font-black text-[17px] mt-6">🔥 Rolando hoje em Macapá</h3>
 <div id="lista" class="mt-3 space-y-4"></div>
 <p id="vazio" class="hidden text-center text-zinc-500 text-sm py-8">Nenhum rolê nessa aba.<br>Clica em Todos.</p>
-<!-- PATROCINADOS COM LED -->
+
+<!-- PATROCINADOS LED -->
 <div class="mt-8">
-<div class="flex items-center justify-between">
-<h3 class="font-extrabold text-[17px]">✨ Patrocinados</h3>
-<span class="text-[10px] font-bold bg-yellow-400 text-black px-2.5 py-1 rounded-full animate-pulse">● LED ATIVO</span>
-</div>
-<div class="mt-3 rounded-[28px] p-[2px] bg-gradient-to-r from-pink-500 via-yellow-400 via-cyan-400 to-purple-500 animate-pulse">
-<div class="bg-[#1A1A1D] rounded-[26px] p-5 relative overflow-hidden">
-<div class="absolute inset-0 bg-gradient-to-r from-pink-500/10 via-yellow-400/10 to-cyan-400/10"></div>
-<div class="relative">
-<p class="text-[11px] font-extrabold tracking-widest text-yellow-300">⭐ PATROCINADO • DESTAQUE LED</p>
-<h4 class="font-extrabold text-xl mt-2">✨ Seu comércio aqui em LED</h4>
-<p class="text-zinc-400 text-[13px] mt-1">Brilha no topo, com borda colorida animada, igual letreiro de loja. Todo mundo vê primeiro.</p>
-<a href="https://wa.me/5596984164321?text=Quero%20ser%20PATROCINADO%20com%20LED" class="block mt-4 bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 text-white text-center font-extrabold py-3 rounded-2xl text-sm shadow-lg shadow-purple-500/30">💡 Quero LED - R$ 50</a>
-<p class="text-[11px] text-zinc-500 mt-2 text-center">✦ Brilha • Pisca • Fica no topo ✦</p>
-</div>
-</div>
-</div>
+<div class="flex items-center justify-between"><h3 class="font-black text-[17px]">✨ Patrocinados</h3><span class="text-[10px] font-bold bg-yellow-400 text-black px-2.5 py-1 rounded-full animate-pulse">● LED ATIVO</span></div>
+<div class="mt-3 rounded-[28px] p-[2px] bg-gradient-to-r from-pink-500 via-yellow-400 via-cyan-400 to-purple-500 animate-pulse"><div class="bg-[#121218] rounded-[26px] p-5"><p class="text-[11px] font-extrabold tracking-widest text-yellow-300">⭐ PATROCINADO • DESTAQUE LED</p><h4 class="font-black text-xl mt-2">✨ Seu comércio aqui em LED</h4><p class="text-zinc-400 text-[13px] mt-1">Brilha no topo, com borda colorida animada, igual letreiro de loja.</p><a href="https://wa.me/5596984164321?text=Quero%20ser%20PATROCINADO%20com%20LED" class="block mt-4 bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 text-white text-center font-extrabold py-3 rounded-2xl text-sm">💡 Quero LED - R$ 50</a></div></div>
 </div>
 
-<!-- AVISO DE RESPONSABILIDADE -->
-<div class="mt-6 bg-yellow-400/10 border border-yellow-400/30 rounded-[20px] p-4">
-<p class="text-[12px] leading-relaxed text-zinc-300">⚠️ <b class="text-yellow-300">AVISO IMPORTANTE:</b> O BoraHoje AP só divulga os rolês e mercados. A responsabilidade por preços, horários, qualidade, atendimento e qualquer problema na compra ou no evento é <b class="text-white">exclusivamente do estabelecimento / organizador do evento</b>, não do dono do site. Sempre confirme direto com o local antes de ir.</p>
-</div>
+<!-- AVISO -->
+<div class="mt-6 bg-yellow-400/10 border border-yellow-400/30 rounded-[20px] p-4"><p class="text-[12px] leading-relaxed text-zinc-300">⚠️ <b class="text-yellow-300">AVISO IMPORTANTE:</b> O BoraHoje AP só divulga os rolês e mercados. A responsabilidade por preços, horários, qualidade e atendimento é <b class="text-white">exclusivamente do estabelecimento / organizador</b>, não do dono do site. Confirme direto com o local.</p></div>
 
-<!-- RECLAME AQUI - SÓ SOBRE O SITE -->
-<div class="mt-6 bg-[#1A1A1D] border border-white/10 rounded-[24px] p-5">
-<h3 class="font-extrabold text-[16px]">📩 Reclame Aqui</h3>
-<p class="text-zinc-400 text-[13px] mt-1">Encontrou erro no site? Link quebrado? Mapa indo pro lugar errado? Fala com a gente!</p>
-<p class="text-[12px] text-yellow-300 mt-2 font-bold">⚠️ Reclamações SOMENTE sobre o site. Problemas com loja, preço ou evento devem ser resolvidos direto com o estabelecimento.</p>
-<a href="mailto:alerrandros992@gmail.com?subject=Reclamação%20sobre%20o%20site%20BoraHoje%20AP" class="block mt-4 bg-white text-black text-center font-extrabold py-3 rounded-2xl text-sm">📧 Enviar reclamação por e-mail</a>
-<p class="text-center text-[12px] text-zinc-500 mt-2">alerrandros992@gmail.com</p>
-</div>
+<!-- RECLAME AQUI -->
+<div class="mt-6 bg-[#121218] border border-white/10 rounded-[24px] p-5"><h3 class="font-extrabold text-[16px]">📩 Reclame Aqui</h3><p class="text-zinc-400 text-[13px] mt-1">Erro no site? Link quebrado? Mapa errado? Fala com a gente!</p><p class="text-[12px] text-yellow-300 mt-2 font-bold">⚠️ Reclamações SOMENTE sobre o site.</p><a href="mailto:alerrandros992@gmail.com?subject=Reclamação%20sobre%20o%20site%20BoraHoje%20AP" class="block mt-4 bg-white text-black text-center font-extrabold py-3 rounded-2xl text-sm">📧 Enviar reclamação por e-mail</a><p class="text-center text-[12px] text-zinc-500 mt-2">alerrandros992@gmail.com</p></div>
+
 <!-- ANUNCIAR -->
-<div class="mt-8 rounded-[28px] bg-white text-black p-5">
-<h3 class="font-extrabold text-xl">Quer lotar seu evento? 🚀</h3>
-<p class="text-zinc-500 text-[13px] mt-1">Seu rolê no topo, com foto e WhatsApp.</p>
-<div class="grid grid-cols-2 gap-3 mt-4">
-<div class="bg-zinc-100 rounded-2xl p-4"><p class="text-[11px] font-bold text-pink-600">⭐ DESTAQUE</p><p class="text-2xl font-extrabold mt-1">R$ 30</p><p class="text-[11px] text-zinc-500">por evento</p><a href="https://wa.me/5596984164321?text=Quero%20DESTAQUE%20R$30" class="block mt-3 bg-black text-white text-center text-[12px] font-extrabold py-2.5 rounded-xl">Quero Destaque</a></div>
-<div class="bg-zinc-100 rounded-2xl p-4"><p class="text-[11px] font-bold text-purple-600">🏪 COMÉRCIO</p><p class="text-2xl font-extrabold mt-1">R$ 100</p><p class="text-[11px] text-zinc-500">por mês</p><a href="https://wa.me/5596984164321?text=Quero%20anunciar%20meu%20comércio%20R$100" class="block mt-3 bg-gradient-to-r from-pink-500 to-purple-500 text-white text-center text-[12px] font-extrabold py-2.5 rounded-xl">Anunciar Loja</a></div>
+<div class="mt-6 rounded-[28px] bg-white text-black p-5"><h3 class="font-black text-xl">Quer lotar seu evento? 🚀</h3><p class="text-zinc-500 text-[13px] mt-1">Seu rolê no topo, com foto e WhatsApp.</p><div class="grid grid-cols-2 gap-3 mt-4"><div class="bg-zinc-100 rounded-2xl p-4"><p class="text-[11px] font-bold text-pink-600">⭐ DESTAQUE</p><p class="text-2xl font-black mt-1">R$ 30</p><p class="text-[11px] text-zinc-500">por evento</p><a href="https://wa.me/5596984164321?text=Quero%20DESTAQUE%20R$30" class="block mt-3 bg-black text-white text-center text-[12px] font-extrabold py-2.5 rounded-xl">Quero Destaque</a></div><div class="bg-zinc-100 rounded-2xl p-4"><p class="text-[11px] font-bold text-purple-600">🏪 COMÉRCIO</p><p class="text-2xl font-black mt-1">R$ 100</p><p class="text-[11px] text-zinc-500">por mês</p><a href="https://wa.me/5596984164321?text=Quero%20anunciar%20meu%20comércio%20R$100" class="block mt-3 bg-gradient-to-r from-pink-500 to-purple-500 text-white text-center text-[12px] font-extrabold py-2.5 rounded-xl">Anunciar Loja</a></div></div></div>
+<p class="text-center text-[11px] text-zinc-500 mt-6">© 2026 BoraHoje AP • Macapá • Santana • Amapá 💜<br>@borahoje.ap</p>
 </div>
-</div>
-<p class="text-center text-[11px] text-zinc-500 mt-6">© 2026 BoraHoje AP • Feito em Santana - AP 💜</p>
 </div>
 
-<!-- MENU INFERIOR -->
-<div class="fixed bottom-0 left-0 right-0 bg-[#0A0A0B]/95 backdrop-blur-xl border-t border-white/10 z-20">
-<div class="max-w-md mx-auto flex justify-around py-3">
+<!-- MENU INFERIOR IGUAL FOTO -->
+<div class="fixed bottom-0 left-0 right-0 bg-[#0A0A0F]/95 backdrop-blur-xl border-t border-white/10 z-20"><div class="max-w-md mx-auto flex justify-around py-3">
 <button onclick="filtrarCat('')" class="flex flex-col items-center"><span class="text-xl">🏠</span><span class="text-[10px] font-extrabold">Início</span></button>
-<button onclick="document.getElementById('busca').focus()" class="flex flex-col items-center text-zinc-400"><span class="text-xl">🔍</span><span class="text-[10px] font-bold">Buscar</span></button>
-<a href="https://wa.me/5596984164321?text=Quero%20criar%20um%20rolê" class="flex flex-col items-center -mt-6"><span class="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center text-xl shadow-xl border-4 border-[#0A0A0B]">+</span><span class="text-[10px] font-bold mt-0.5">Criar</span></a>
-<button onclick="filtrarCat('Mercado')" class="flex flex-col items-center text-zinc-400"><span class="text-xl">🛒</span><span class="text-[10px] font-bold">Mercados</span></button>
-<button onclick="filtrarCat('Natal')" class="flex flex-col items-center text-zinc-400"><span class="text-xl">🎄</span><span class="text-[10px] font-bold">Natal</span></button>
-</div>
-</div>
+<button onclick="document.getElementById('busca').focus()" class="flex flex-col items-center text-zinc-400"><span class="text-xl">🔍</span><span class="text-[10px] font-bold">Explorar</span></button>
+<a href="https://wa.me/5596984164321?text=Quero%20criar%20um%20rolê" class="flex flex-col items-center -mt-6"><span class="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center text-xl shadow-xl border-4 border-[#0A0A0F]">+</span><span class="text-[10px] font-bold mt-0.5">Criar</span></a>
+<button onclick="filtrarCat('Mercado')" class="flex flex-col items-center text-zinc-400"><span class="text-xl">🛒</span><span class="text-[10px] font-bold">Salvos</span></button>
+<button onclick="filtrarCat('Natal')" class="flex flex-col items-center text-zinc-400"><span class="text-xl">👤</span><span class="text-[10px] font-bold">Perfil</span></button>
+</div></div>
 
 <script>
 let catAtual="";
 function mapa(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);}
 const roles=[
-{tipo:"role",titulo:"Parque Meio do Mundo - Aberto Hoje",cat:"Família",local:"Jardim Marco Zero • Macapá",preco:"GRÁTIS",emoji:"🌳",grad:"from-pink-500 to-orange-400",desc:"Selvinha, área molhada, bosque e praça de alimentação. Aberto 8h às 11h e 16h às 22h.",mapa:"Parque Meio do Mundo Macapá"},
-{tipo:"role",titulo:"Mercado Central - Sextou Natalino",cat:"Natal",local:"Mercado Central • Macapá",preco:"GRÁTIS",emoji:"🎅",grad:"from-red-500 to-green-500",desc:"Sexta 18/12 tem Sextou Natalino com Samba no Tom, DJ Geleia e músicos convidados.",mapa:"Mercado Central Macapá AP"},
-{tipo:"role",titulo:"Cantata Natalina - Prefeitura de Macapá",cat:"Natal",local:"Macapá • Centro",preco:"GRÁTIS",emoji:"🎄",grad:"from-emerald-500 to-teal-500",desc:"Coral PopRuaJud e apresentações natalinas da Prefeitura durante dezembro.",mapa:"Prefeitura de Macapá"},
-{tipo:"role",titulo:"Feira Natalina do Empreendedor",cat:"Natal",local:"Feira da Galibis • Buritizal • Macapá",preco:"GRÁTIS",emoji:"🛍️",grad:"from-purple-500 to-pink-500",desc:"Empreendedores locais, gastronomia, artesanato e música. Sextas de dezembro.",mapa:"Feira da Galibis Macapá"},
-{tipo:"role",titulo:"Fortaleza de São José de Macapá",cat:"Família",local:"Centro • Macapá • Beira-rio",preco:"GRÁTIS",emoji:"🏰",grad:"from-blue-500 to-cyan-400",desc:"Passeio histórico, vista do rio Amazonas e foto no Marco Zero. Ideal pra hoje.",mapa:"Fortaleza de São José de Macapá"},
-{tipo:"role",titulo:"Caravana de Natal Coca-Cola",cat:"Natal",local:"Macapá • Santana • Caravana",preco:"GRÁTIS",emoji:"🎅",grad:"from-red-500 to-yellow-400",desc:"Caravana iluminada com Papai Noel. 17/12 passa em Macapá e Santana.",mapa:"Caravana de Natal Coca-Cola Macapá"},
-{tipo:"role",titulo:"39º Aniversário de Santana",cat:"Show",local:"Santana • 39 anos",preco:"GRÁTIS",emoji:"🎂",grad:"from-orange-500 to-pink-500",desc:"Santana 39 anos. Programação especial no município.",mapa:"Santana Amapá"},
-// MERCADOS
-{tipo:"mercado",titulo:"Assaí Atacadista - Zona Norte",cat:"Mercado",local:"Rua Tancredo Neves, 528 • Macapá",preco:"ABERTO • 7h às 22h",emoji:"🛒",grad:"from-green-500 to-emerald-600",desc:"Atacarejo com açougue, hortifrúti e padaria. O mais procurado da Zona Norte.",mapa:"Assaí Atacadista Macapá Zona Norte Rua Tancredo Neves 528"},
-{tipo:"mercado",titulo:"Assaí Atacadista - Zona Sul",cat:"Mercado",local:"Rod. Josmar Chaves Pinto, 03 • Macapá",preco:"ABERTO • 7h às 22h",emoji:"🛒",grad:"from-green-600 to-lime-500",desc:"Atacarejo completo, perto do Amapá Garden Shopping.",mapa:"Assaí Atacadista Macapá Zona Sul Rodovia Josmar Chaves Pinto"},
-{tipo:"mercado",titulo:"Assaí Atacadista - Marco Zero",cat:"Mercado",local:"Marco Zero • Macapá",preco:"ABERTO • 7h às 22h",emoji:"🛒",grad:"from-teal-500 to-green-500",desc:"Unidade no Marco Zero, bem central e fácil de chegar.",mapa:"Assaí Atacadista Macapá Marco Zero"},
-{tipo:"mercado",titulo:"Bem Nosso Atacarejo",cat:"Mercado",local:"Rod. Duca Serra, 1741 • Cabralzinho • Macapá",preco:"ABERTO • 7h às 21h",emoji:"🛒",grad:"from-yellow-400 to-orange-500",desc:"É meu, é seu, é Bem Nosso! Varejo e atacado feito pra nossa gente.",mapa:"Bem Nosso Atacarejo Rodovia Duca Serra 1741 Macapá"},
-{tipo:"mercado",titulo:"Supermercado Menino Jesus - Buritizal",cat:"Mercado",local:"Rua Hildemar Maia, 2485 • Buritizal • Macapá",preco:"ABERTO",emoji:"🛒",grad:"from-blue-500 to-indigo-500",desc:"O supermercado mais barato da cidade, segundo os clientes.",mapa:"Supermercado Menino Jesus Rua Hildemar Maia 2485 Macapá"},
-{tipo:"mercado",titulo:"Supermercado Menino Jesus - Marabaixo",cat:"Mercado",local:"Rod. Duca Serra, 1901 • Marabaixo • Macapá",preco:"ABERTO",emoji:"🛒",grad:"from-indigo-500 to-purple-500",desc:"Unidade no Marabaixo, na Duca Serra.",mapa:"Supermercado Menino Jesus Rodovia Duca Serra 1901 Macapá"},
-{tipo:"mercado",titulo:"Atacadão - Zona Norte",cat:"Mercado",local:"Rod. BR-156, 2438 • Boné Azul • Macapá",preco:"ABERTO",emoji:"🛒",grad:"from-amber-500 to-red-500",desc:"Atacadão na BR-156, Zona Norte.",mapa:"Atacadão Macapá BR 156 Boné Azul"},
-{tipo:"mercado",titulo:"Supermercado Fortaleza",cat:"Mercado",local:"Macapá • Centro",preco:"ABERTO",emoji:"🛒",grad:"from-cyan-500 to-blue-600",desc:"Rede Fortaleza em Macapá, tradicional da cidade.",mapa:"Supermercado Fortaleza Macapá"},
-{tipo:"mercado",titulo:"Supermercado Santa Lúcia",cat:"Mercado",local:"Rua Jovino Dinoá • Trem • Macapá",preco:"ABERTO",emoji:"🛒",grad:"from-rose-500 to-pink-600",desc:"36 anos em Macapá, grupo Santa Lúcia / Bem Nosso.",mapa:"Supermercado Santa Lúcia Macapá Rua Jovino Dinoá"},
+{tipo:"role",titulo:"Feira no Mercado Central",cat:"Role",local:"Macapá • até 18h",preco:"MERCADOS",emoji:"🥬",img:"https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800&q=80",desc:"Feira com frutas, comidas e artesanato no coração de Macapá.",mapa:"Mercado Central Macapá AP"},
+{tipo:"role",titulo:"Forró às Margens do Rio",cat:"Role",local:"Orla de Macapá • 20h",preco:"ROLÊS",emoji:"🎵",img:"https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800&q=80",desc:"Forró na beira do rio, com banda ao vivo e vista do Amazonas.",mapa:"Orla de Macapá"},
+{tipo:"role",titulo:"Natal Iluminado na Fortaleza",cat:"Natal",local:"Centro • 18h às 22h",preco:"NATAL",emoji:"🎄",img:"https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800&q=80",desc:"Natal iluminado, árvore gigante e foto com Papai Noel na Fortaleza.",mapa:"Fortaleza de São José de Macapá"},
+{tipo:"role",titulo:"Parque Meio do Mundo - Aberto Hoje",cat:"Família",local:"Jardim Marco Zero • Macapá",preco:"GRÁTIS",emoji:"🌳",img:"https://images.unsplash.com/photo-1519331379826-f10be5486c6f?w=800&q=80",desc:"Selvinha, área molhada, bosque e praça de alimentação. 8h às 11h e 16h às 22h.",mapa:"Parque Meio do Mundo Macapá"},
+{tipo:"role",titulo:"Mercado Central - Sextou Natalino",cat:"Natal",local:"Mercado Central • Macapá",preco:"GRÁTIS",emoji:"🎅",img:"https://images.unsplash.com/photo-1513151233558-d860c5398176?w=800&q=80",desc:"Sexta 18/12 tem Sextou Natalino com Samba no Tom e DJ Geleia.",mapa:"Mercado Central Macapá AP"},
+{tipo:"mercado",titulo:"Assaí Atacadista - Zona Norte",cat:"Mercado",local:"Rua Tancredo Neves, 528 • Macapá",preco:"ABERTO • 7h às 22h",emoji:"🛒",img:"https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800&q=80",desc:"Atacarejo com açougue, hortifrúti e padaria.",mapa:"Assaí Atacadista Macapá Zona Norte Rua Tancredo Neves 528"},
+{tipo:"mercado",titulo:"Assaí Atacadista - Zona Sul",cat:"Mercado",local:"Rod. Josmar Chaves Pinto, 03 • Macapá",preco:"ABERTO • 7h às 22h",emoji:"🛒",img:"https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?w=800&q=80",desc:"Atacarejo completo, perto do Amapá Garden Shopping.",mapa:"Assaí Atacadista Macapá Zona Sul Rodovia Josmar Chaves Pinto"},
+{tipo:"mercado",titulo:"Assaí Atacadista - Marco Zero",cat:"Mercado",local:"Marco Zero • Macapá",preco:"ABERTO • 7h às 22h",emoji:"🛒",img:"https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=800&q=80",desc:"Unidade no Marco Zero, bem central.",mapa:"Assaí Atacadista Macapá Marco Zero"},
+{tipo:"mercado",titulo:"Bem Nosso Atacarejo",cat:"Mercado",local:"Rod. Duca Serra, 1741 • Cabralzinho • Macapá",preco:"ABERTO • 7h às 21h",emoji:"🛒",img:"https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80",desc:"É meu, é seu, é Bem Nosso! Varejo e atacado feito pra nossa gente.",mapa:"Bem Nosso Atacarejo Rodovia Duca Serra 1741 Macapá"},
+{tipo:"mercado",titulo:"Supermercado Menino Jesus - Buritizal",cat:"Mercado",local:"Rua Hildemar Maia, 2485 • Buritizal • Macapá",preco:"ABERTO",emoji:"🛒",img:"https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800&q=80",desc:"O supermercado mais barato da cidade.",mapa:"Supermercado Menino Jesus Rua Hildemar Maia 2485 Macapá"},
+{tipo:"mercado",titulo:"Supermercado Menino Jesus - Marabaixo",cat:"Mercado",local:"Rod. Duca Serra, 1901 • Marabaixo • Macapá",preco:"ABERTO",emoji:"🛒",img:"https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?w=800&q=80",desc:"Unidade no Marabaixo, na Duca Serra.",mapa:"Supermercado Menino Jesus Rodovia Duca Serra 1901 Macapá"},
+{tipo:"mercado",titulo:"Atacadão - Zona Norte",cat:"Mercado",local:"Rod. BR-156, 2438 • Boné Azul • Macapá",preco:"ABERTO",emoji:"🛒",img:"https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=800&q=80",desc:"Atacadão na BR-156, Zona Norte.",mapa:"Atacadão Macapá BR 156 Boné Azul"},
+{tipo:"mercado",titulo:"Supermercado Fortaleza",cat:"Mercado",local:"Macapá • Centro",preco:"ABERTO",emoji:"🛒",img:"https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80",desc:"Rede Fortaleza em Macapá, tradicional da cidade.",mapa:"Supermercado Fortaleza Macapá"},
+{tipo:"mercado",titulo:"Supermercado Santa Lúcia",cat:"Mercado",local:"Rua Jovino Dinoá • Trem • Macapá",preco:"ABERTO",emoji:"🛒",img:"https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=800&q=80",desc:"36 anos em Macapá, grupo Santa Lúcia / Bem Nosso.",mapa:"Supermercado Santa Lúcia Macapá Rua Jovino Dinoá"},
 ];
 function card(r){
 let botoes="";
 if(r.tipo==="mercado"){
-botoes=`<a href="${mapa(r.mapa)}" target="_blank" class="flex items-center justify-center gap-2 mt-4 bg-white text-black font-extrabold py-3 rounded-2xl text-sm active:scale-95 transition">📍 Como chegar no mapa</a><a href="https://wa.me/5596984164321?text=Quero%20ir%20no%20${encodeURIComponent(r.titulo)}" class="flex items-center justify-center gap-2 mt-2 bg-zinc-800 text-white font-bold py-3 rounded-2xl text-sm border border-white/10">Quero ir - WhatsApp</a>`;
+botoes=`<a href="${mapa(r.mapa)}" target="_blank" class="flex items-center justify-center gap-2 mt-3 bg-white text-black font-extrabold py-3 rounded-2xl text-sm">📍 Como chegar no mapa</a>`;
 }else{
-botoes=`<a href="https://wa.me/5596984164321?text=Quero%20ir%20no%20${encodeURIComponent(r.titulo)}" class="flex items-center justify-center gap-2 mt-4 bg-white text-black font-extrabold py-3 rounded-2xl text-sm active:scale-95 transition">Quero ir → WhatsApp</a><a href="${mapa(r.mapa)}" target="_blank" class="flex items-center justify-center gap-2 mt-2 bg-zinc-800 text-white font-bold py-3 rounded-2xl text-sm border border-white/10">📍 Como chegar no mapa</a>`;
+botoes=`<a href="https://wa.me/5596984164321?text=Quero%20ir%20no%20${encodeURIComponent(r.titulo)}" class="flex items-center justify-center gap-2 mt-3 bg-white text-black font-extrabold py-3 rounded-2xl text-sm">Quero ir → WhatsApp</a><a href="${mapa(r.mapa)}" target="_blank" class="flex items-center justify-center gap-2 mt-2 bg-white/10 text-white font-bold py-3 rounded-2xl text-sm border border-white/20">📍 Como chegar no mapa</a>`;
 }
-return `<div class="card bg-[#1A1A1D] rounded-[24px] overflow-hidden border border-white/10">
-<div class="bg-gradient-to-br ${r.grad} h-[110px] relative flex items-end p-4">
-<span class="text-[52px] leading-none drop-shadow-lg">${r.emoji}</span>
-<span class="absolute top-3 left-3 bg-black/70 backdrop-blur text-white text-[11px] font-extrabold px-3 py-1.5 rounded-full">${r.cat} • ${r.preco}</span>
-<span class="absolute top-3 right-3 w-9 h-9 bg-black/50 backdrop-blur rounded-full flex items-center justify-center">❤️</span>
-</div>
-<div class="p-4">
-<h4 class="font-extrabold text-[16px] leading-tight">${r.titulo}</h4>
-<p class="text-[13px] text-zinc-400 mt-1 leading-snug">${r.desc}</p>
-<p class="text-[12px] text-zinc-500 mt-2">📍 ${r.local}</p>
-${botoes}
-</div></div>`;
+return `<div class="card bg-[#15151D]/90 backdrop-blur rounded-[24px] overflow-hidden border border-white/10">
+<div class="relative h-[190px]"><img src="${r.img}" class="w-full h-full object-cover" onerror="this.style.display='none'"><div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div><span class="absolute top-3 right-3 bg-pink-500 text-white text-[10px] font-black px-3 py-1.5 rounded-full">${r.preco}</span><div class="absolute bottom-3 left-3 right-3"><h4 class="font-black text-[18px] leading-tight drop-shadow-lg">${r.titulo}</h4><p class="text-[12px] text-white/80 mt-1">📍 ${r.local}</p></div></div>
+<div class="p-4"><p class="text-[13px] text-zinc-400 leading-snug">${r.desc}</p>${botoes}</div></div>`;
 }
 function render(){
 const termo=document.getElementById('busca').value.toLowerCase();
