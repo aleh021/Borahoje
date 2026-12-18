@@ -39,49 +39,88 @@ footer a{color:#7CFC00}
 #modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;align-items:center;justify-content:center}
 #modal img{max-width:92%;max-height:85%;border-radius:12px}
 #modal span{position:absolute;top:15px;right:20px;font-size:35px;cursor:pointer}
-.carrinho{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-between;align-items:center;padding:12px;border-top:1px solid #333}
-.carrinho button{background:#25D366;color:white;border:none;padding:12px 18px;border-radius:10px;font-weight:bold}
+#carrinhoModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:100;align-items:flex-end;justify-content:center}
+.carrinhoBox{background:#151515;width:100%;max-height:85%;border-radius:18px 18px 0 0;padding:18px;overflow:auto}
+.carrinhoBox h2{margin-bottom:12px}
+.itemCarrinho{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #333;font-size:14px}
+.total{font-size:18px;font-weight:bold;margin:12px 0;text-align:right}
+.btnZap{background:#25D366;color:white;border:none;width:100%;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.btnLimpar{background:#333;color:#fff;border:none;width:100%;padding:10px;border-radius:10px;margin-top:8px;cursor:pointer}
+.carrinho{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-between;align-items:center;padding:12px;border-top:1px solid #333;z-index:90}
+.carrinho button{background:#25D366;color:white;border:none;padding:12px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>Bora<span>Hoje</span> AP</h1><p>Macapá - AP | Alerrandro Pantaleão da Silva</p></header>
-<div class="confia"><span>✅ LOJA REAL EM MACAPÁ</span><span>🔒 COMPRA SEGURA</span><span>⚡ ENTREGA RÁPIDA</span><span>💚 PAGAMENTO NO PIX</span></div>
+<header><h1>Bora<span>Hoje</span> AP</h1><p>Macapá - AP</p></header>
+<div class="confia"><span>🛍️ LOJA ONLINE EM MACAPÁ</span><span>🔒 COMPRA SEGURA</span><span>⚡ ENTREGA RÁPIDA</span><span>💚 PAGAMENTO NO PIX</span></div>
 <div class="grid">
 <div class="card">
 <img src="bermuda.jpg" onclick="abrir(this.src)">
 <div class="info"><h3>Bermuda Tripé</h3><p>Jeans escuro • Tam 38 ao 46</p><div class="preco">R$ 130,00 à vista no Pix</div>
 <div class="tam"><button onclick="sel(this)">38</button><button onclick="sel(this)">40</button><button onclick="sel(this)">42</button><button onclick="sel(this)">44</button><button onclick="sel(this)">46</button></div>
-</div><button class="btn">🛒 Adicionar</button></div>
+</div><button class="btn" onclick="add('Bermuda Tripé',130,this)">🛒 Adicionar</button></div>
 
 <div class="card destaque">
 <div class="selo">🔥 MAIS VENDIDO</div>
 <img src="kit3.jpg" onclick="abrir(this.src)">
 <div class="info"><h3>Kit 3 Bermudas Tripé</h3><p>3 bermudas • Só R$ 350</p><div class="preco">R$ 350,00 à vista no Pix</div>
 <div class="tam"><button onclick="sel(this)">38</button><button onclick="sel(this)">40</button><button onclick="sel(this)">42</button><button onclick="sel(this)">44</button><button onclick="sel(this)">46</button></div>
-</div><button class="btn">🛒 Adicionar</button></div>
+</div><button class="btn" onclick="add('Kit 3 Bermudas Tripé',350,this)">🛒 Adicionar</button></div>
 
 <div class="card">
 <img src="camisa1.jpg" onclick="abrir(this.src)">
 <div class="info"><h3>Camisa Keep Dream</h3><p>Disponível</p><div class="preco">R$ 90,00 à vista no Pix</div>
 <div class="tam"><button onclick="sel(this)">P</button><button onclick="sel(this)">M</button><button onclick="sel(this)">G</button><button onclick="sel(this)">GG</button></div>
-</div><button class="btn">🛒 Adicionar</button></div>
+</div><button class="btn" onclick="add('Camisa Keep Dream',90,this)">🛒 Adicionar</button></div>
 
 <div class="card">
 <img src="camisa2.jpg" onclick="abrir(this.src)">
 <div class="info"><h3>Camisa NEW FLOW</h3><p>Disponível</p><div class="preco">R$ 90,00 à vista no Pix</div>
 <div class="tam"><button onclick="sel(this)">P</button><button onclick="sel(this)">M</button><button onclick="sel(this)">G</button><button onclick="sel(this)">GG</button></div>
-</div><button class="btn">🛒 Adicionar</button></div>
+</div><button class="btn" onclick="add('Camisa NEW FLOW',90,this)">🛒 Adicionar</button></div>
 </div>
 
-<div class="aviso"><b>✅ POR QUE COMPRAR AQUI?</b><br>✔ Loja real em Macapá - AP, atendimento direto com o dono<br>✔ Fotos reais dos produtos, sem enganação<br>✔ Pagamento seguro no Pix, só após confirmar o pedido no WhatsApp<br>✔ Entrega rápida em Macapá e envio pra todo Amapá<br>✔ Se não gostar, a gente resolve na hora.</div>
+<div class="aviso"><b>✅ POR QUE COMPRAR AQUI?</b><br>✔ Loja online em Macapá - AP, atendimento direto com o dono<br>✔ Fotos reais dos produtos, sem enganação<br>✔ Pagamento seguro no Pix, só após confirmar o pedido no WhatsApp<br>✔ Entrega rápida em Macapá e envio pra todo Amapá<br>✔ Se não gostar, a gente resolve na hora.</div>
 
 <footer><b>Reclame Aqui / Fale Conosco</b><br>Teve algum problema? Fala com a gente:<br><a href="mailto:alerrandros992@gmail.com">alerrandros992@gmail.com</a><br><br>© BoraHoje AP - Macapá - AP<br>Alerrandro Pantaleão da Silva</footer>
 
 <div id="modal" onclick="this.style.display='none'"><span>×</span><img id="imgGrande"></div>
-<div class="carrinho"><span>🛒 0 itens | R$ 0,00</span><button>Ver Carrinho</button></div>
+
+<div id="carrinhoModal"><div class="carrinhoBox"><h2>🛒 Seu Carrinho</h2><div id="lista"></div><div class="total" id="totalTxt">Total: R$ 0,00</div><button class="btnZap" onclick="finalizar()">Finalizar no WhatsApp</button><button class="btnLimpar" onclick="limpar()">Limpar carrinho</button><button class="btnLimpar" onclick="fecharCarrinho()">Fechar</button></div></div>
+
+<div class="carrinho"><span id="resumo">🛒 0 itens | R$ 0,00</span><button onclick="verCarrinho()">Ver Carrinho</button></div>
 <script>
+let carrinho=[];
 function abrir(src){document.getElementById('imgGrande').src=src;document.getElementById('modal').style.display='flex'}
-function sel(btn){let div=btn.parentElement;div.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel')}
+function sel(btn){let d=btn.parentElement;d.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel')}
+function add(nome,preco,btn){
+let card=btn.closest('.card');
+let tamSel=card.querySelector('.tam .sel');
+let tam=tamSel?tamSel.innerText:'Não selecionado';
+if(!tamSel){alert('Escolhe o tamanho primeiro!');return;}
+carrinho.push({nome,tam,preco});
+atualizar();
+alert(nome+' - Tam '+tam+' adicionado!');
+}
+function atualizar(){
+let total=carrinho.reduce((s,i)=>s+i.preco,0);
+document.getElementById('resumo').innerText='🛒 '+carrinho.length+' itens | R$ '+total.toFixed(2).replace('.',',');
+let lista=document.getElementById('lista');
+if(carrinho.length==0){lista.innerHTML='<p>Seu carrinho tá vazio.</p>'}
+else{lista.innerHTML=carrinho.map((i,idx)=>'<div class="itemCarrinho"><span>'+i.nome+' - Tam '+i.tam+'</span><b>R$ '+i.preco.toFixed(2).replace('.',',')+'</b></div>').join('')}
+document.getElementById('totalTxt').innerText='Total: R$ '+total.toFixed(2).replace('.',',');
+}
+function verCarrinho(){atualizar();document.getElementById('carrinhoModal').style.display='flex'}
+function fecharCarrinho(){document.getElementById('carrinhoModal').style.display='none'}
+function limpar(){carrinho=[];atualizar()}
+function finalizar(){
+if(carrinho.length==0){alert('Carrinho vazio!');return}
+let msg='Olá BoraHoje AP! Quero pedir:%0A';
+carrinho.forEach(i=>{msg+='- '+i.nome+' Tam '+i.tam+' - R$ '+i.preco+'%0A'});
+let total=carrinho.reduce((s,i)=>s+i.preco,0);
+msg+='Total: R$ '+total;
+window.open('https://wa.me/5596999999999?text='+msg,'_blank');
+}
 </script>
 </body>
 </html>
