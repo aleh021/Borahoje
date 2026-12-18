@@ -59,35 +59,27 @@ footer a{color:#7CFC00}
 <div class="info"><h3>Bermuda Tripé</h3><p>Jeans escuro • Tam 38 ao 46</p><div class="preco">R$ 130,00 à vista no Pix</div>
 <div class="tam"><button onclick="sel(this)">38</button><button onclick="sel(this)">40</button><button onclick="sel(this)">42</button><button onclick="sel(this)">44</button><button onclick="sel(this)">46</button></div>
 </div><button class="btn" onclick="add('Bermuda Tripé',130,this)">🛒 Adicionar</button></div>
-
 <div class="card destaque">
 <div class="selo">🔥 MAIS VENDIDO</div>
 <img src="kit3.jpg" onclick="abrir(this.src)">
 <div class="info"><h3>Kit 3 Bermudas Tripé</h3><p>3 bermudas • Só R$ 350</p><div class="preco">R$ 350,00 à vista no Pix</div>
 <div class="tam"><button onclick="sel(this)">38</button><button onclick="sel(this)">40</button><button onclick="sel(this)">42</button><button onclick="sel(this)">44</button><button onclick="sel(this)">46</button></div>
 </div><button class="btn" onclick="add('Kit 3 Bermudas Tripé',350,this)">🛒 Adicionar</button></div>
-
 <div class="card">
 <img src="camisa1.jpg" onclick="abrir(this.src)">
 <div class="info"><h3>Camisa Keep Dream</h3><p>Disponível</p><div class="preco">R$ 90,00 à vista no Pix</div>
 <div class="tam"><button onclick="sel(this)">P</button><button onclick="sel(this)">M</button><button onclick="sel(this)">G</button><button onclick="sel(this)">GG</button></div>
 </div><button class="btn" onclick="add('Camisa Keep Dream',90,this)">🛒 Adicionar</button></div>
-
 <div class="card">
 <img src="camisa2.jpg" onclick="abrir(this.src)">
 <div class="info"><h3>Camisa NEW FLOW</h3><p>Disponível</p><div class="preco">R$ 90,00 à vista no Pix</div>
 <div class="tam"><button onclick="sel(this)">P</button><button onclick="sel(this)">M</button><button onclick="sel(this)">G</button><button onclick="sel(this)">GG</button></div>
 </div><button class="btn" onclick="add('Camisa NEW FLOW',90,this)">🛒 Adicionar</button></div>
 </div>
-
 <div class="aviso"><b>✅ POR QUE COMPRAR AQUI?</b><br>✔ Loja online em Macapá - AP, atendimento direto com o dono<br>✔ Fotos reais dos produtos, sem enganação<br>✔ Pagamento seguro no Pix, só após confirmar o pedido no WhatsApp<br>✔ Entrega rápida em Macapá e envio pra todo Amapá<br>✔ Se não gostar, a gente resolve na hora.</div>
-
 <footer><b>Reclame Aqui / Fale Conosco</b><br>Teve algum problema? Fala com a gente:<br><a href="mailto:alerrandros992@gmail.com">alerrandros992@gmail.com</a><br><br>© BoraHoje AP - Macapá - AP<br>Alerrandro Pantaleão da Silva</footer>
-
 <div id="modal" onclick="this.style.display='none'"><span>×</span><img id="imgGrande"></div>
-
 <div id="carrinhoModal"><div class="carrinhoBox"><h2>🛒 Seu Carrinho</h2><div id="lista"></div><div class="total" id="totalTxt">Total: R$ 0,00</div><button class="btnZap" onclick="finalizar()">Finalizar no WhatsApp</button><button class="btnLimpar" onclick="limpar()">Limpar carrinho</button><button class="btnLimpar" onclick="fecharCarrinho()">Fechar</button></div></div>
-
 <div class="carrinho"><span id="resumo">🛒 0 itens | R$ 0,00</span><button onclick="verCarrinho()">Ver Carrinho</button></div>
 <script>
 let carrinho=[];
@@ -119,7 +111,7 @@ let msg='Olá BoraHoje AP! Quero pedir:%0A';
 carrinho.forEach(i=>{msg+='- '+i.nome+' Tam '+i.tam+' - R$ '+i.preco+'%0A'});
 let total=carrinho.reduce((s,i)=>s+i.preco,0);
 msg+='Total: R$ '+total;
-window.open('https://wa.me/5596999999999?text='+msg,'_blank');
+window.open('https://wa.me/5596984164321?text='+msg,'_blank');
 }
 </script>
 </body>
