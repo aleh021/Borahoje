@@ -2,144 +2,105 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BoraHoje AP - O que fazer hoje no Amapá</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BORAHOJE AP - Loja de Roupas Macapá</title>
 <style>
-body{font-family:'Plus Jakarta Sans',sans-serif;background:#050508;color:#fff;overflow-x:hidden}
-.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}
-.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1)}
-.card{animation:fadeUp .35s ease both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.chip.active{background:#fff;color:#000}
+*{box-sizing:border-box;font-family:Arial,sans-serif;margin:0;padding:0}
+body{background:#f5f5f5;padding-bottom:90px}
+header{background:#111;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:22px;letter-spacing:1px}
+header p{font-size:13px;color:#ccc}
+.banner{background:#25D366;color:#fff;padding:16px;text-align:center}
+.banner h2{font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.card img{width:100%;height:180px;object-fit:cover;background:#ddd}
+.card-body{padding:10px}
+.card-body h3{font-size:15px}
+.card-body p{font-size:13px;color:#666;margin:4px 0}
+.price{font-size:17px;font-weight:bold;color:#111}
+button.add{width:100%;background:#111;color:#fff;border:0;padding:10px;border-radius:8px;margin-top:8px;font-weight:bold;cursor:pointer}
+.cart-bar{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.cart-bar button{background:#25D366;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+#cartModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;align-items:flex-end;justify-content:center}
+#cartBox{background:#fff;width:100%;max-height:85vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.qty button{padding:4px 10px;margin:0 4px;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer}
+.checkout{width:100%;background:#25D366;color:#fff;border:0;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:12px;cursor:pointer}
+.close{width:100%;background:#eee;border:0;padding:10px;border-radius:10px;margin-top:8px;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="max-w-md mx-auto px-4 pb-28 relative z-10">
-<div class="flex items-center justify-between pt-4">
-<div class="flex items-center gap-2"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-400 via-pink-500 to-purple-600 flex items-center justify-center text-xl font-black">B</div><div><span class="text-pink-500 text-[10px] font-bold tracking-widest">BoraHoje</span><div class="text-[10px] bg-gradient-to-r from-pink-500 to-blue-500 px-1.5 py-0.5 rounded-md font-bold">AP • O QUE FAZER HOJE NO AMAPÁ</div></div></div>
-<div class="relative"><span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-pink-500 rounded-full border-2 border-black"></span><span class="text-xl">🔔</span></div>
+
+<header>
+<h1>BORAHOJE AP</h1>
+<p>Moda Masculina & Feminina | Macapá - AP</p>
+<p>Dono: Alerrandro Pantaleão da Silva</p>
+</header>
+
+<div class="banner"><h2>🔥 BERMUDA TRIPÉ POR R$ 140</h2><p>Adiciona no carrinho e finaliza no WhatsApp</p></div>
+
+<div class="grid" id="products"></div>
+
+<div class="cart-bar">
+<span id="cartInfo">🛒 Carrinho: 0 itens | R$ 0,00</span>
+<button onclick="openCart()">Ver Carrinho</button>
 </div>
-<div class="mt-5 flex items-start justify-between gap-3">
-<div><div id="diaHoje" class="text-[11px] font-bold tracking-widest text-pink-400">HOJE • MACAPÁ</div>
-<h1 class="text-[28px] font-black leading-[1.05] mt-1">Bora fazer<br>o quê<br>HOJE em MACAPÁ?</h1></div>
-<div class="flex items-center gap-2 shrink-0"><span class="text-xl">🌎</span><div><p class="text-[13px] font-bold leading-none">No site</p><p class="text-[13px] font-bold leading-none"><span id="totalLugares" class="text-pink-400">19 lugares</span></p></div></div>
-</div>
-<div class="mt-4 flex items-center gap-2"><span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span><span class="text-[11px] text-zinc-400">19 lugares • 40 eventos no site</span></div>
-<div class="mt-4 flex items-center gap-2 bg-white rounded-2xl px-4 py-3.5"><span>🔍</span><input id="busca" oninput="filtrar()" placeholder="Buscar mercado, lugar, evento..." class="w-full ml-2 outline-none text-black text-sm font-medium"></div>
-<div class="flex gap-2 mt-4 overflow-x-auto no-scrollbar">
-<button onclick="filtrarCat('')" id="c-all" class="chip active shrink-0 bg-white text-black px-4 py-2.5 rounded-full font-extrabold text-xs">🔥 Tudo</button>
-<button onclick="filtrarCat('Mercado')" id="c-mercado" class="chip shrink-0 glass px-4 py-2.5 rounded-full font-bold text-xs">🛒 Mercados</button>
-<button onclick="filtrarCat('Natal')" id="c-natal" class="chip shrink-0 glass px-4 py-2.5 rounded-full font-bold text-xs">🎄 Natal</button>
-<button onclick="filtrarCat('Família')" id="c-familia" class="chip shrink-0 glass px-4 py-2.5 rounded-full font-bold text-xs">👨‍👩‍👧 Família</button>
-<button onclick="filtrarCat('Lugar')" id="c-lugar" class="chip shrink-0 glass px-4 py-2.5 rounded-full font-bold text-xs">📍 Lugares</button>
-</div>
-<h3 class="font-black text-[17px] mt-6">Hoje em Macapá</h3>
-<p class="text-zinc-500 text-sm">Nenhum item nessa aba.</p>
-<div id="lista" class="mt-3 space-y-4"></div>
-<div class="mt-6 bg-[#121218] border border-white/10 rounded-[24px] p-5">
-<h3 class="font-black">⭐ PREMIUM • DESTAQUE</h3>
-<p class="text-zinc-400 text-[13px] mt-2">Seu evento ou comércio em destaque no topo do BoraHoje. Só 3 vagas por semana.</p>
-<a href="https://wa.me/5596984146321?text=Quero%20ser%20PREMIUM" class="block mt-4 bg-white text-black text-center font-extrabold py-3.5 rounded-2xl text-sm">Quero ser PREMIUM • R$ 50</a>
-</div>
-<div class="mt-4 bg-[#121218] border border-white/10 rounded-[24px] p-5">
-<h3 class="font-black text-[16px]">🎄 Natal em Macapá</h3>
-<p class="text-zinc-400 text-[12px] mt-1">Programação oficial de fim de ano.</p>
-<button onclick="filtrarCat('Natal')" class="mt-3 bg-white text-black px-4 py-2 rounded-full font-bold text-xs">Ver →</button>
-</div>
-<div class="mt-4 bg-white/5 border border-white/10 rounded-[24px] p-5">
-<p class="text-[12px] text-zinc-400 leading-relaxed">⚠️ Aviso: O BoraHoje AP divulga informações de lugares e eventos. Preços, horários e atendimento são de responsabilidade exclusiva do estabelecimento ou organizador. Confirme antes de ir.</p>
-</div>
-<div class="mt-4 bg-[#121218] border border-white/10 rounded-[24px] p-5">
-<h3 class="font-black">📩 Encontrou algum erro no site?</h3>
-<p class="text-zinc-400 text-[13px] mt-1">Fala com a gente!</p>
-<a href="mailto:alerrandro99@gmail.com?subject=Reclamação%20sobre%20o%20site%20BoraHoje%20AP" class="block mt-3 bg-white text-black text-center font-extrabold py-3 rounded-xl text-sm">Enviar por e-mail</a>
-</div>
-<div class="mt-4 bg-[#121218] border border-white/10 rounded-[24px] p-5">
-<h3 class="font-black">📣 Quer lotar seu evento?</h3>
-<p class="text-zinc-400 text-[13px] mt-1">Seu evento no topo, com foto + WhatsApp.</p>
-<div class="grid grid-cols-2 gap-2 mt-4">
-<a href="https://wa.me/5596984146321?text=Quero%20DESTAQUE%20R$%2030" class="bg-black text-white text-center font-extrabold py-3 rounded-xl text-xs border border-white/20">⭐ DESTAQUE<br>R$ 30</a>
-<a href="https://wa.me/5596984146321?text=Quero%20anunciar%20loja" class="bg-gradient-to-br from-pink-500 to-purple-600 text-center font-extrabold py-3 rounded-xl text-xs">🏪 Anunciar Loja<br>R$ 100</a>
-</div>
-</div>
-<p class="text-center text-[11px] text-zinc-500 mt-6">© 2026 BoraHoje AP • Macapá - Santana • Amapá</p>
-</div>
-<div class="fixed bottom-0 left-0 right-0 bg-[#0A0A0F]/95 backdrop-blur-xl border-t border-white/10 z-20"><div class="max-w-md mx-auto flex justify-around py-3">
-<button onclick="filtrarCat('')" class="flex flex-col items-center text-[10px] font-bold"><span class="text-xl">🏠</span>Início</button>
-<button onclick="document.getElementById('busca').focus()" class="flex flex-col items-center text-[10px] font-bold text-zinc-400"><span class="text-xl">🔍</span>Buscar</button>
-<button onclick="filtrarCat('Mercado')" class="flex flex-col items-center text-[10px] font-bold text-zinc-400"><span class="text-xl">🛒</span>Mercados</button>
-<button onclick="filtrarCat('Natal')" class="flex flex-col items-center text-[10px] font-bold text-zinc-400"><span class="text-xl">🎄</span>Natal</button>
+
+<div id="cartModal"><div id="cartBox">
+<h2>Seu Carrinho</h2>
+<div id="cartItems"></div>
+<h3 id="cartTotal" style="margin-top:12px"></h3>
+<button class="checkout" onclick="checkout()">Finalizar no WhatsApp</button>
+<button class="close" onclick="closeCart()">Continuar Comprando</button>
 </div></div>
+
 <script>
-let catAtual="";
-function mapa(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
-const dados=[
-["Sextou Natalino","Natal","Mercado Central","EVENTO","Sexta de Natal no Mercado Central.","Sextou Natalino","🎅"],
-["Cantata Natalina","Natal","Prefeitura de Macapá","EVENTO","Cantata Natalina da Prefeitura. Acendimento das luzes.","Cantata Natalina","🎄"],
-["Feira Natalina do Empreendedor","Natal","Feira da Galibis","EVENTO","Feira Natalina do Empreendedor. Empreendedores locais.","Feira da Galibis","🎁"],
-["Parque Meio do Mundo","Lugar","Rodovia Duca Serra","LUGAR FIXO","Marco do Equador. Lugar para foto.","Parque Meio do Mundo","🌍"],
-["Fortaleza de São José","Lugar","Rua Cândido Mendes, 1611 • Centro","LUGAR FIXO","Patrimônio histórico, vista do Rio Amazonas.","Fortaleza de São José","🏰"],
-["Mercado Central","Lugar","Centro","LUGAR FIXO","Mercado Central. Artesanato, peixe e comida.","Mercado Central","🏛️"],
-["Museu Sacaca","Lugar","Av. Feliciano Coelho, 1509","LUGAR FIXO","Museu Sacaca. Cultura amazônica.","Museu Sacaca","🏛️"],
-["Trapiche Eliezer Levy","Lugar","Orla de Macapá","LUGAR FIXO","Trapiche Eliezer Levy. Pôr do sol no Rio Amazonas.","Trapiche Eliezer Levy","🌅"],
-["Assaí - Zona Norte","Mercado","Rua Tancredo Neves, 528","ABERTO","Assaí Atacadista Zona Norte. 7h às 22h.","Assaí","🛒"],
-["Assaí - Zona Sul","Mercado","Rodovia Josmar Chaves Pinto","ABERTO","Assaí Atacadista Zona Sul. 7h às 22h.","Assaí","🛒"],
-["Assaí - Santana","Mercado","Santana - Amapá","ABERTO","Assaí Atacadista Santana. 7h às 22h.","Assaí","🛒"],
-["Bem Nosso - Cabralzinho","Mercado","Rodovia Duca Serra, 1741","ABERTO","Bem Nosso Atacarejo Cabralzinho.","Bem Nosso","🛒"],
-["Bem Nosso - Santana","Mercado","Santana - Amapá","ABERTO","Bem Nosso Atacarejo Santana.","Bem Nosso","🛒"],
-["Menino Jesus - Buritizal","Mercado","Rua Hildemar Maia, 2485","ABERTO","Supermercado Menino Jesus Buritizal.","Menino Jesus","🛒"],
-["Menino Jesus - Marabaixo","Mercado","Rod. Duca Serra, 1901","ABERTO","Supermercado Menino Jesus Marabaixo.","Menino Jesus","🛒"],
-["Atacadão - Zona Norte","Mercado","Rod. BR-156, 2438","ABERTO","Atacadão Zona Norte.","Atacadão","🛒"],
-["Supermercado Fortaleza","Mercado","Centro","ABERTO","Supermercado Fortaleza. Rede tradicional.","Fortaleza","🛒"],
-["Supermercado Santa Lúcia","Mercado","Rua Jovino Dinoá","ABERTO","Supermercado Santa Lúcia. 36 anos em Macapá.","Santa Lúcia","🛒"],
-["Amapá Garden Shopping","Lugar","Rod. Josmar Chaves Pinto","ABERTO","Shopping com praça de alimentação e cinema.","Garden","🛍️"]
+const products=[
+{id:1,name:"Bermuda Tripé",price:140,cat:"Masculina",img:"https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=600"},
+{id:2,name:"Camisa Masculina Preta",price:65,cat:"Masculina",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
+{id:3,name:"Cropped Feminino",price:45,cat:"Feminina",img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600"},
+{id:4,name:"Conjunto Feminino",price:110,cat:"Feminina",img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600"},
 ];
-document.getElementById("totalLugares").textContent=dados.length+" lugares";
-document.getElementById("diaHoje").textContent=["DOMINGO","SEGUNDA","TERÇA","QUARTA","QUINTA","SEXTA","SÁBADO"][new Date().getDay()]+" • MACAPÁ";
-const fotos={
-"Sextou Natalino":"https://www.blogderocha.com.br/wp-content/uploads/2020/09/thumbnail-8-9.jpg",
-"Cantata Natalina":"https://macapa.ap.gov.br/portal/wp-content/uploads/2019/12/1-ACAO-A-CANTATA-2019-8.jpg",
-"Feira da Galibis":"https://agencia.macapa.ap.gov.br/wp-content/uploads/2025/03/5F7FEA78-BF53-4EBE-87ED-A09C4FEEFC56-scaled.jpeg",
-"Parque Meio do Mundo":"https://festivaldascataratas.com/wp-content/uploads/2026/05/Parque-Meio-do-Mundo-SindeturAP.jpg",
-"Fortaleza de São José":"https://www.resenhacritica.com.br/wp-content/uploads/2022/05/Fortaleza-de-Sao-Jose-de-Macapa-Foto-SecomGEA.jpg",
-"Mercado Central":"https://macapa.ap.gov.br/portal/wp-content/uploads/2023/09/Programacao-Geral-70-Anos-Mercado-Central-13.09.23-Fotos-Jesiel-Braga-53-1024x683.jpg",
-"Museu Sacaca":"https://estevampelomundo.com.br/wp-content/uploads/2021/10/lucas-estevam-em-macapa-18-768x576.jpeg",
-"Trapiche Eliezer Levy":"https://blog.123milhas.com/wp-content/uploads/2022/02/trapiche-eliezer-levy-e1683551575440.jpg",
-"Assaí":"https://www.assai.com.br/sites/default/files/macapa_21_03-2.jpg",
-"Bem Nosso":"https://vsvprvczwaueeylandnm.supabase.co/storage/v1/object/public/market-images/9773c323-707e-4a23-b566-85ce759d2df1.webp",
-"Menino Jesus":"https://lh5.googleusercontent.com/p/AF1QipOulm1SN4bAC1vLH43MEdwfmC2maXzI6iBmDifQ=w650-h365-k-no",
-"Atacadão":"https://www.flipar.com.br/wp-content/uploads/2023/03/640px-Atacadao_ZN_de_Macapa_2.jpg",
-"Fortaleza":"https://lh5.googleusercontent.com/p/AF1QipMnXfhzCboY0UbqnAJXMa2j1huE_WJOtO6hZIVd=w1080-k-no",
-"Santa Lúcia":"https://lh3.googleusercontent.com/p/AF1QipMpMtXR5VgyIi2FewynEItsQLs63CPfmTVblVTD=w1200-h630-k-n-rw",
-"Garden":"https://revistashoppingcenters.com.br/wp-content/uploads/2023/07/2-AGS.jpg"
-};
-function card(r){
-let foto=fotos[r[5]]||"";
-let img=foto?`<img src="${foto}" onerror="this.style.display='none'" class="w-full h-[160px] object-cover">`:`<div class="w-full h-[160px] bg-gradient-to-br from-pink-500 via-purple-600 to-blue-600 flex items-center justify-center text-[60px]">${r[6]}</div>`;
-return `<div class="card bg-[#121218] border border-white/10 rounded-[24px] overflow-hidden">
-${img}
-<div class="p-4">
-<div class="flex items-center justify-between"><span class="text-[10px] font-black bg-white text-black px-2 py-1 rounded-full">${r[3]}</span><span class="text-[10px] font-bold text-zinc-400">${r[1]}</span></div>
-<h4 class="font-black text-[17px] leading-tight mt-2">${r[0]}</h4>
-<p class="text-zinc-400 text-[12px] mt-1">📍 ${r[2]}</p>
-<p class="text-zinc-300 text-[13px] mt-2 leading-snug">${r[4]}</p>
-<div class="flex gap-2 mt-3">
-<a href="${mapa(r[0]+" Macapá")}" target="_blank" class="flex-1 bg-white text-black text-center font-extrabold py-3 rounded-xl text-sm">📍 Como chegar</a>
-<a href="https://wa.me/5596984146321?text=Quero%20ir%20para%20${encodeURIComponent(r[0])}" class="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 text-center font-extrabold py-3 rounded-xl text-sm">💬 WhatsApp</a>
-</div></div></div>`;
-}
+let cart={};
 function render(){
-let termo=document.getElementById("busca").value.toLowerCase();
-let f=dados.filter(r=>(!catAtual||r[1]===catAtual||r[3]===catAtual)&&(!termo||r[0].toLowerCase().includes(termo)||r[2].toLowerCase().includes(termo)));
-document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
-let id=catAtual===""?"c-all":catAtual==="Mercado"?"c-mercado":catAtual==="Natal"?"c-natal":catAtual==="Família"?"c-familia":"c-lugar";
-if(document.getElementById(id))document.getElementById(id).classList.add("active");
-document.getElementById("lista").innerHTML=f.map(card).join("");
+document.getElementById('products').innerHTML=products.map(p=>`
+<div class="card">
+<img src="${p.img}" alt="${p.name}">
+<div class="card-body">
+<h3>${p.name}</h3><p>${p.cat}</p>
+<div class="price">R$ ${p.price.toFixed(2).replace('.',',')}</div>
+<button class="add" onclick="add(${p.id})">+ Adicionar</button>
+</div></div>`).join('');
+updateBar();
 }
-function filtrar(){render()}
-function filtrarCat(c){catAtual=c;render()}
+function add(id){cart[id]=(cart[id]||0)+1;updateBar();}
+function change(id,d){cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; updateBar(); renderCart();}
+function updateBar(){
+let q=0,total=0;
+for(let id in cart){let p=products.find(x=>x.id==id); q+=cart[id]; total+=p.price*cart[id];}
+document.getElementById('cartInfo').textContent=`🛒 Carrinho: ${q} itens | R$ ${total.toFixed(2).replace('.',',')}`;
+}
+function openCart(){renderCart();document.getElementById('cartModal').style.display='flex';}
+function closeCart(){document.getElementById('cartModal').style.display='none';}
+function renderCart(){
+let html=''; let total=0;
+if(Object.keys(cart).length===0){html='<p style="padding:12px 0">Carrinho vazio. Adiciona uma peça.</p>';}
+for(let id in cart){
+let p=products.find(x=>x.id==id); let sub=p.price*cart[id]; total+=sub;
+html+=`<div class="item"><div><b>${p.name}</b><br>R$ ${p.price.toFixed(2).replace('.',',')} x ${cart[id]} = R$ ${sub.toFixed(2).replace('.',',')}</div><div class="qty"><button onclick="change(${id},-1)">-</button>${cart[id]}<button onclick="change(${id},1)">+</button></div></div>`;
+}
+document.getElementById('cartItems').innerHTML=html;
+document.getElementById('cartTotal').textContent=`Total: R$ ${total.toFixed(2).replace('.',',')}`;
+}
+function checkout(){
+if(Object.keys(cart).length===0){alert('Adiciona pelo menos 1 peça primeiro!');return;}
+let msg="Oi Alerrandro, quero comprar no BoraHoje AP:%0A%0A";
+let total=0;
+for(let id in cart){let p=products.find(x=>x.id==id); let sub=p.price*cart[id]; total+=sub; msg+=`- ${cart[id]}x ${p.name} - R$ ${sub.toFixed(2).replace('.',',')}%0A`;}
+msg+=`%0ATotal: R$ ${total.toFixed(2).replace('.',',')}%0A%0AComo faço pra pagar e receber em Macapá?`;
+window.open("https://wa.me/5596984164321?text="+msg,"_blank");
+}
 render();
 </script>
 </body>
