@@ -19,9 +19,14 @@ header p{color:#ddd}
 .card p{font-size:13px;color:#bbb;margin:3px 0 5px}
 .preco{font-size:18px;font-weight:bold;color:#fff}
 .btn{background:#7CFC00;color:#000;border:none;width:calc(100% - 20px);margin:10px;padding:12px;border-radius:10px;font-weight:bold;font-size:15px;display:block;cursor:pointer}
-/* DESTAQUE COM LED */
-.destaque{position:relative;border:2px solid #ffcc00;box-shadow:0 0 18px #ffcc00, 0 0 35px #ffcc00aa;animation:led 1.2s infinite alternate}
-@keyframes led{from{box-shadow:0 0 10px #ffcc00}to{box-shadow:0 0 28px #ffcc00,0 0 50px #ffcc00}}
+.destaque{position:relative;border:3px solid #ffcc00;animation:neon 3s infinite linear}
+@keyframes neon{
+0%{border-color:#ffcc00;box-shadow:0 0 18px #ffcc00,0 0 40px #ffcc00}
+25%{border-color:#00ff88;box-shadow:0 0 18px #00ff88,0 0 40px #00ff88}
+50%{border-color:#00c3ff;box-shadow:0 0 18px #00c3ff,0 0 40px #00c3ff}
+75%{border-color:#ff00cc;box-shadow:0 0 18px #ff00cc,0 0 40px #ff00cc}
+100%{border-color:#ffcc00;box-shadow:0 0 18px #ffcc00,0 0 40px #ffcc00}
+}
 .selo{position:absolute;top:8px;left:8px;background:#ffcc00;color:#000;font-size:11px;font-weight:bold;padding:5px 9px;border-radius:20px;z-index:2}
 .carrinho{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-between;align-items:center;padding:12px;border-top:1px solid #333}
 .carrinho button{background:#25D366;color:white;border:none;padding:12px 18px;border-radius:10px;font-weight:bold}
@@ -33,30 +38,4 @@ header p{color:#ddd}
 <div class="grid">
 <div class="card">
 <img src="bermuda.jpg">
-<div class="info"><h3>Bermuda Tripé</h3><p>Tam 38 ao 46 • Jeans escuro</p><div class="preco">R$ 130,00 à vista no Pix</div></div>
-<button class="btn">🛒 Adicionar</button>
-</div>
-
-<div class="card destaque">
-<div class="selo">🔥 MAIS VENDIDO</div>
-<img src="kit3.jpg">
-<div class="info"><h3>Kit 3 Bermudas Tripé</h3><p>3 bermudas • Só R$ 350</p><div class="preco">R$ 350,00 à vista no Pix</div></div>
-<button class="btn">🛒 Adicionar</button>
-</div>
-
-<div class="card">
-<img src="camisa1.jpg">
-<div class="info"><h3>Camisa Keep Dream</h3><p>Disponível</p><div class="preco">R$ 90,00 à vista no Pix</div></div>
-<button class="btn">🛒 Adicionar</button>
-</div>
-
-<div class="card">
-<img src="camisa2.jpg">
-<div class="info"><h3>Camisa NEW FLOW</h3><p>Disponível</p><div class="preco">R$ 90,00 à vista no Pix</div></div>
-<button class="btn">🛒 Adicionar</button>
-</div>
-</div>
-<div style="height:70px"></div>
-<div class="carrinho"><span>🛒 0 itens | R$ 0,00</span><button>Ver Carrinho</button></div>
-</body>
-</html>
+<div class="info"><h3>Bermuda Tripé</h3><p>Tam 38 ao 46 • Jeans escuro</p>
