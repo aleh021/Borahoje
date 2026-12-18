@@ -3,104 +3,136 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BORAHOJE AP - Loja de Roupas Macapá</title>
+<title>BORAHOJE AP - Macapá</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;margin:0;padding:0}
-body{background:#f5f5f5;padding-bottom:90px}
-header{background:#111;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{font-size:22px;letter-spacing:1px}
-header p{font-size:13px;color:#ccc}
-.banner{background:#25D366;color:#fff;padding:16px;text-align:center}
-.banner h2{font-size:19px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.1)}
-.card img{width:100%;height:180px;object-fit:cover;background:#ddd}
-.card-body{padding:10px}
-.card-body h3{font-size:15px}
-.card-body p{font-size:13px;color:#666;margin:4px 0}
-.price{font-size:17px;font-weight:bold;color:#111}
-button.add{width:100%;background:#111;color:#fff;border:0;padding:10px;border-radius:8px;margin-top:8px;font-weight:bold;cursor:pointer}
-.cart-bar{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center}
-.cart-bar button{background:#25D366;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
-#cartModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;align-items:flex-end;justify-content:center}
-#cartBox{background:#fff;width:100%;max-height:85vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
-.item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
-.qty button{padding:4px 10px;margin:0 4px;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer}
-.checkout{width:100%;background:#25D366;color:#fff;border:0;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:12px;cursor:pointer}
-.close{width:100%;background:#eee;border:0;padding:10px;border-radius:10px;margin-top:8px;cursor:pointer}
+body{background:#0f0f0f;color:#fff;padding-bottom:100px}
+header{background:#000;padding:18px;text-align:center;border-bottom:2px solid #25D366}
+header h1{font-size:28px;letter-spacing:2px}
+header h1 span{color:#25D366}
+header p{font-size:13px;color:#aaa;margin-top:4px}
+.top{background:#25D366;color:#000;padding:14px;text-align:center;font-weight:bold;font-size:15px}
+.filtros{display:flex;gap:8px;padding:12px;overflow:auto}
+.filtros button{background:#222;color:#fff;border:1px solid #333;padding:9px 16px;border-radius:20px;white-space:nowrap;font-weight:bold}
+.filtros button.ativo{background:#25D366;color:#000}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.card{background:#1c1c1c;border-radius:14px;overflow:hidden;border:1px solid #2a2a2a}
+.card img{width:100%;height:240px;object-fit:cover;background:#333}
+.card-body{padding:12px}
+.tag{font-size:11px;background:#25D366;color:#000;padding:4px 8px;border-radius:5px;font-weight:bold}
+.card-body h3{font-size:15px;margin:8px 0 4px;line-height:1.3}
+.card-body p{font-size:12px;color:#aaa}
+.price{font-size:19px;font-weight:bold;margin:6px 0}
+.price small{font-size:12px;color:#25D366}
+button.add{width:100%;background:#fff;color:#000;border:0;padding:12px;border-radius:9px;font-weight:bold;cursor:pointer}
+.cart-bar{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:2px solid #25D366;padding:14px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.cart-bar button{background:#25D366;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:20;align-items:flex-end;justify-content:center}
+#box{background:#fff;color:#000;width:100%;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
+.qty button{padding:5px 11px;margin:0 4px;border:1px solid #ccc;background:#fff;border-radius:6px}
+.checkout{width:100%;background:#25D366;border:0;padding:15px;border-radius:11px;font-weight:bold;font-size:16px;margin-top:14px;cursor:pointer}
+.close{width:100%;background:#eee;border:0;padding:11px;border-radius:11px;margin-top:8px;cursor:pointer}
 </style>
 </head>
 <body>
 
 <header>
-<h1>BORAHOJE AP</h1>
-<p>Moda Masculina & Feminina | Macapá - AP</p>
-<p>Dono: Alerrandro Pantaleão da Silva</p>
+<h1>BORA<span>HOJE</span> AP</h1>
+<p>MACAPÁ - AP | Dono: Alerrandro Pantaleão da Silva</p>
 </header>
 
-<div class="banner"><h2>🔥 BERMUDA TRIPÉ POR R$ 140</h2><p>Adiciona no carrinho e finaliza no WhatsApp</p></div>
+<div class="top">🔥 BERMUDA TRIPÉ - R$ 140 | ENTREGA EM MACAPÁ</div>
+
+<div class="filtros">
+<button class="ativo" onclick="filtrar('Todos',this)">Todos</button>
+<button onclick="filtrar('Masculina',this)">Masculina</button>
+<button onclick="filtrar('Feminina',this)">Feminina</button>
+</div>
 
 <div class="grid" id="products"></div>
 
 <div class="cart-bar">
-<span id="cartInfo">🛒 Carrinho: 0 itens | R$ 0,00</span>
+<span id="info">🛒 0 itens | R$ 0,00</span>
 <button onclick="openCart()">Ver Carrinho</button>
 </div>
 
-<div id="cartModal"><div id="cartBox">
+<div id="modal"><div id="box">
 <h2>Seu Carrinho</h2>
-<div id="cartItems"></div>
-<h3 id="cartTotal" style="margin-top:12px"></h3>
+<div id="items"></div>
+<h3 id="total" style="margin-top:12px"></h3>
 <button class="checkout" onclick="checkout()">Finalizar no WhatsApp</button>
-<button class="close" onclick="closeCart()">Continuar Comprando</button>
+<button class="close" onclick="closeCart()">Continuar comprando</button>
 </div></div>
 
 <script>
 const products=[
-{id:1,name:"Bermuda Tripé",price:140,cat:"Masculina",img:"https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=600"},
-{id:2,name:"Camisa Masculina Preta",price:65,cat:"Masculina",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
-{id:3,name:"Cropped Feminino",price:45,cat:"Feminina",img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600"},
-{id:4,name:"Conjunto Feminino",price:110,cat:"Feminina",img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600"},
+{id:1,name:"Bermuda Tripé Jeans Escura",price:140,cat:"Masculina",tag:"MAIS VENDIDO",img:"https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=700"},
+{id:2,name:"Camiseta Oversized Preta",price:70,cat:"Masculina",tag:"MAIS VENDIDO",img:"https://divulgadorinteligente.com/cdn-cgi/imagedelivery/MZSoNqg03WJMyxIyXeG5YA/87d4854d-573b-4273-eeb1-569f29b41200/fullhd"},
+{id:3,name:"Camisa Listrada Preta / Branca Manga Curta",price:75,cat:"Masculina",tag:"ESTILO MACAPÁ",img:"https://images2.marisa.com.br/medias/sys_master/images/images/hca/h9d/16320129957918/Camisa-Masculina-Listrada-Manga-Curta-MR-10054442948-C1.jpg"},
+{id:4,name:"Bermuda Tripé Preta",price:140,cat:"Masculina",tag:"NOVIDADE",img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=700"},
+{id:5,name:"Cropped Feminino - Teste",price:45,cat:"Feminina",tag:"TESTE",img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=700"},
+{id:6,name:"Conjunto Feminino - Teste",price:110,cat:"Feminina",tag:"TESTE",img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700"},
 ];
+
 let cart={};
+let filtroAtual='Todos';
+
+function filtrar(cat,btn){
+filtroAtual=cat;
+document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('ativo'));
+btn.classList.add('ativo');
+render();
+}
+
 function render(){
-document.getElementById('products').innerHTML=products.map(p=>`
+let lista=products.filter(p=>filtroAtual==='Todos'||p.cat===filtroAtual);
+document.getElementById('products').innerHTML=lista.map(p=>`
 <div class="card">
 <img src="${p.img}" alt="${p.name}">
 <div class="card-body">
-<h3>${p.name}</h3><p>${p.cat}</p>
-<div class="price">R$ ${p.price.toFixed(2).replace('.',',')}</div>
-<button class="add" onclick="add(${p.id})">+ Adicionar</button>
-</div></div>`).join('');
-updateBar();
+<span class="tag">${p.tag}</span>
+<h3>${p.name}</h3>
+<p>${p.cat} | Tam: 38 ao 46</p>
+<div class="price">R$ ${p.price.toFixed(2).replace('.',',')} <small>no Pix</small></div>
+<button class="add" onclick="add(${p.id})">+ ADICIONAR</button>
+</div>
+</div>`).join('');
+update();
 }
-function add(id){cart[id]=(cart[id]||0)+1;updateBar();}
-function change(id,d){cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; updateBar(); renderCart();}
-function updateBar(){
-let q=0,total=0;
-for(let id in cart){let p=products.find(x=>x.id==id); q+=cart[id]; total+=p.price*cart[id];}
-document.getElementById('cartInfo').textContent=`🛒 Carrinho: ${q} itens | R$ ${total.toFixed(2).replace('.',',')}`;
+
+function add(id){cart[id]=(cart[id]||0)+1;update();}
+function change(id,d){cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; update(); renderCart();}
+
+function update(){
+let q=0,t=0;
+for(let id in cart){let p=products.find(x=>x.id==id); q+=cart[id]; t+=p.price*cart[id];}
+document.getElementById('info').textContent=`🛒 ${q} itens | R$ ${t.toFixed(2).replace('.',',')}`;
 }
-function openCart(){renderCart();document.getElementById('cartModal').style.display='flex';}
-function closeCart(){document.getElementById('cartModal').style.display='none';}
+
+function openCart(){renderCart();document.getElementById('modal').style.display='flex';}
+function closeCart(){document.getElementById('modal').style.display='none';}
+
 function renderCart(){
 let html=''; let total=0;
 if(Object.keys(cart).length===0){html='<p style="padding:12px 0">Carrinho vazio. Adiciona uma peça.</p>';}
 for(let id in cart){
-let p=products.find(x=>x.id==id); let sub=p.price*cart[id]; total+=sub;
-html+=`<div class="item"><div><b>${p.name}</b><br>R$ ${p.price.toFixed(2).replace('.',',')} x ${cart[id]} = R$ ${sub.toFixed(2).replace('.',',')}</div><div class="qty"><button onclick="change(${id},-1)">-</button>${cart[id]}<button onclick="change(${id},1)">+</button></div></div>`;
+let p=products.find(x=>x.id==id); let s=p.price*cart[id]; total+=s;
+html+=`<div class="item"><div><b>${p.name}</b><br>R$ ${p.price.toFixed(2).replace('.',',')} x ${cart[id]} = R$ ${s.toFixed(2).replace('.',',')}</div><div class="qty"><button onclick="change(${id},-1)">-</button>${cart[id]}<button onclick="change(${id},1)">+</button></div></div>`;
 }
-document.getElementById('cartItems').innerHTML=html;
-document.getElementById('cartTotal').textContent=`Total: R$ ${total.toFixed(2).replace('.',',')}`;
+document.getElementById('items').innerHTML=html;
+document.getElementById('total').textContent=`Total: R$ ${total.toFixed(2).replace('.',',')}`;
 }
+
 function checkout(){
-if(Object.keys(cart).length===0){alert('Adiciona pelo menos 1 peça primeiro!');return;}
+if(Object.keys(cart).length===0){alert('Adiciona 1 peça primeiro!');return;}
 let msg="Oi Alerrandro, quero comprar no BoraHoje AP:%0A%0A";
 let total=0;
-for(let id in cart){let p=products.find(x=>x.id==id); let sub=p.price*cart[id]; total+=sub; msg+=`- ${cart[id]}x ${p.name} - R$ ${sub.toFixed(2).replace('.',',')}%0A`;}
+for(let id in cart){let p=products.find(x=>x.id==id); let s=p.price*cart[id]; total+=s; msg+=`- ${cart[id]}x ${p.name} - R$ ${s.toFixed(2).replace('.',',')}%0A`;}
 msg+=`%0ATotal: R$ ${total.toFixed(2).replace('.',',')}%0A%0AComo faço pra pagar e receber em Macapá?`;
 window.open("https://wa.me/5596984164321?text="+msg,"_blank");
 }
+
 render();
 </script>
 </body>
