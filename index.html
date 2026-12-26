@@ -10,32 +10,44 @@
 body{background:#050505;color:#fff;padding-bottom:64px;overflow-x:hidden}
 #fogos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 header,.ano,.confia,.grid,.aviso,footer{position:relative;z-index:1}
+/* ANIMAÇÃO DE ENTRADA TIPO FF */
+#entrada{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 42%,#3a2a00 0,#111 38%,#000 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;transition:opacity .6s,transform .6s}
+#entrada.sair{opacity:0;transform:scale(1.12);pointer-events:none}
+#entrada:before,#entrada:after{content:"";position:absolute;left:50%;top:42%;width:240px;height:240px;border:2px solid rgba(255,204,0,.65);border-radius:50%;transform:translate(-50%,-50%) scale(.3);animation:anel 1.6s ease-out infinite}
+#entrada:after{animation-delay:.8s}
+@keyframes anel{to{transform:translate(-50%,-50%) scale(2.4);opacity:0}}
+.logoEntrada{position:relative;font-size:46px;font-weight:900;letter-spacing:1px;animation:entrarFF 1.15s cubic-bezier(.16,1.35,.3,1) both;overflow:hidden;padding:4px 10px}
+.logoEntrada span{color:#ffcc00}
+.logoEntrada:after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-22deg);animation:brilhoPassa 1.4s .75s ease both}
+@keyframes entrarFF{0%{opacity:0;transform:scale(.25) rotate(-9deg) translateY(70px)}55%{opacity:1;transform:scale(1.18) rotate(2deg) translateY(-8px)}75%{transform:scale(.96) rotate(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes brilhoPassa{to{left:135%}}
+.subEntrada{margin-top:8px;color:#ffe680;font-weight:bold;letter-spacing:4px;font-size:13px;animation:subirTexto .7s .65s ease both}
+.anoEntrada{margin-top:14px;background:#ffcc00;color:#000;font-weight:bold;font-size:13px;padding:8px 16px;border-radius:20px;animation:subirTexto .7s .9s ease both;box-shadow:0 0 24px rgba(255,204,0,.75)}
+@keyframes subirTexto{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.barra{width:170px;height:5px;background:#333;border-radius:20px;margin-top:26px;overflow:hidden;animation:subirTexto .7s 1s ease both}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffcc00,#fff);animation:carregar 2.5s .35s linear both}
+@keyframes carregar{to{width:100%}}
+.toque{margin-top:12px;color:#aaa;font-size:11px;animation:subirTexto .7s 1.15s ease both}
 header{text-align:center;padding:14px 10px 8px}
-header h1{font-size:28px;animation:brilho 2.2s ease-in-out infinite}
-header h1 span{color:#ffcc00}
+header h1{font-size:28px;animation:brilho 2.2s ease-in-out infinite}header h1 span{color:#ffcc00}
 header p{color:#ddd;font-size:12px;margin-top:2px}
-@keyframes brilho{0%,100%{text-shadow:0 0 6px rgba(255,204,0,.35)}50%{text-shadow:0 0 18px rgba(255,204,0,.95),0 0 34px rgba(255,255,255,.45)}}
-.ano{margin:6px 12px 0;color:#000;text-align:center;font-weight:bold;font-size:13px;padding:9px;border-radius:20px;background:linear-gradient(110deg,#8a6500,#ffcc00,#fff8c9,#ffcc00,#8a6500);background-size:220% 100%;animation:faixa 2.8s linear infinite;box-shadow:0 0 18px rgba(255,204,0,.45)}
+@keyframes brilho{0%,100%{text-shadow:0 0 6px rgba(255,204,0,.35)}50%{text-shadow:0 0 18px rgba(255,204,0,.95)}}
+.ano{margin:6px 12px 0;color:#000;text-align:center;font-weight:bold;font-size:13px;padding:9px;border-radius:20px;background:linear-gradient(110deg,#8a6500,#ffcc00,#fff8c9,#ffcc00,#8a6500);background-size:220% 100%;animation:faixa 2.8s linear infinite}
 @keyframes faixa{to{background-position:220% 0}}
-.confia{display:flex;gap:6px;padding:10px 12px 2px;overflow-x:auto;scrollbar-width:none}
-.confia::-webkit-scrollbar{display:none}
+.confia{display:flex;gap:6px;padding:10px 12px 2px;overflow-x:auto;scrollbar-width:none}.confia::-webkit-scrollbar{display:none}
 .confia span{white-space:nowrap;background:rgba(23,23,23,.92);border:1px solid #333;padding:6px 9px;border-radius:20px;font-size:11px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px}
-.card{background:rgba(20,20,20,.96);border:1px solid #2a2a2a;border-radius:14px;overflow:hidden;position:relative;animation:subir .7s ease both}
-.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}
-@keyframes subir{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.card{background:rgba(20,20,20,.96);border:1px solid #2a2a2a;border-radius:14px;overflow:hidden;position:relative}
 .card img{width:100%;height:155px;object-fit:cover;display:block;cursor:zoom-in}
-.info{padding:8px 9px 0}.card h3{font-size:14px;line-height:1.2}.card p{font-size:11px;color:#aaa;margin:3px 0}
+.info{padding:8px 9px 0}.card h3{font-size:14px}.card p{font-size:11px;color:#aaa;margin:3px 0}
 .preco{font-size:15px;font-weight:bold;color:#ffcc00}.preco small{font-size:10px;color:#ccc;font-weight:normal}
 .tam{display:flex;gap:4px;flex-wrap:wrap;margin:7px 0}
 .tam button{background:#222;color:#fff;border:1px solid #444;padding:5px 7px;border-radius:7px;font-size:11px;cursor:pointer}
 .tam button.sel{background:#ffcc00;color:#000;border-color:#ffcc00;font-weight:bold}
 .btn{background:#25D366;color:#fff;border:none;width:calc(100% - 18px);margin:0 9px 9px;padding:9px;border-radius:9px;font-weight:bold;font-size:13px;cursor:pointer}
-.destaque{border:2px solid #ffcc00;animation:subir .7s ease both,pulso 2s ease-in-out infinite}
-@keyframes pulso{0%,100%{box-shadow:0 0 8px rgba(255,204,0,.35)}50%{box-shadow:0 0 22px rgba(255,204,0,.8)}}
+.destaque{border:2px solid #ffcc00;box-shadow:0 0 16px rgba(255,204,0,.5)}
 .selo{position:absolute;top:7px;left:7px;background:#ffcc00;color:#000;font-size:10px;font-weight:bold;padding:4px 8px;border-radius:20px;z-index:2}
-.aviso{background:rgba(20,20,20,.96);margin:2px 12px 12px;padding:12px;border-radius:14px;border:1px solid #2a2a2a;line-height:1.55;font-size:12px}
-.aviso b{color:#ffcc00}
+.aviso{background:rgba(20,20,20,.96);margin:2px 12px 12px;padding:12px;border-radius:14px;border:1px solid #2a2a2a;line-height:1.55;font-size:12px}.aviso b{color:#ffcc00}
 footer{text-align:center;padding:8px 16px 18px;font-size:12px;color:#aaa;line-height:1.6}footer a{color:#ffcc00}
 #modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center}
 #modal img{max-width:92%;max-height:85%;border-radius:12px}#modal span{position:absolute;top:15px;right:20px;font-size:35px;cursor:pointer}
@@ -50,6 +62,13 @@ footer{text-align:center;padding:8px 16px 18px;font-size:12px;color:#aaa;line-he
 </style>
 </head>
 <body>
+<div id="entrada" onclick="fecharEntrada()">
+<div class="logoEntrada">Bora<span>Hoje</span> AP</div>
+<div class="subEntrada">LOJA ONLINE • MACAPÁ</div>
+<div class="anoEntrada">🎆 ANO NOVO 2027 🎆</div>
+<div class="barra"><i></i></div>
+<div class="toque">Toque pra entrar</div>
+</div>
 <canvas id="fogos"></canvas>
 <header><h1>Bora<span>Hoje</span> AP ✨</h1><p>Loja online em Macapá - AP</p></header>
 <div class="ano">🎆 ANO NOVO • Comece 2027 de roupa nova 🎆</div>
@@ -67,6 +86,8 @@ footer{text-align:center;padding:8px 16px 18px;font-size:12px;color:#aaa;line-he
 <div class="carrinho"><span id="resumo">🛒 0 itens | R$ 0,00</span><button onclick="verCarrinho()">Ver Carrinho</button></div>
 <script>
 let carrinho=[];
+function fecharEntrada(){let e=document.getElementById('entrada');if(!e||e.classList.contains('sair'))return;e.classList.add('sair');explodir(innerWidth/2,innerHeight/3);setTimeout(()=>e.remove(),650)}
+setTimeout(fecharEntrada,3200);
 function abrir(src){document.getElementById('imgGrande').src=src;document.getElementById('modal').style.display='flex'}
 function sel(btn){let d=btn.parentElement;d.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel')}
 function add(nome,preco,btn){let card=btn.closest('.card');let tamSel=card.querySelector('.tam .sel');if(!tamSel){alert('Escolhe o tamanho primeiro!');return}let tam=tamSel.innerText;carrinho.push({nome,tam,preco});atualizar();explodir(innerWidth/2,innerHeight/3);alert(nome+' - Tam '+tam+' adicionado!')}
@@ -75,18 +96,13 @@ function verCarrinho(){atualizar();document.getElementById('carrinhoModal').styl
 function fecharCarrinho(){document.getElementById('carrinhoModal').style.display='none'}
 function limpar(){carrinho=[];atualizar()}
 function finalizar(){if(carrinho.length==0){alert('Carrinho vazio!');return}let msg='Olá BoraHoje AP! Quero pedir:%0A';carrinho.forEach(i=>{msg+='- '+i.nome+' Tam '+i.tam+' - R$ '+i.preco+'%0A'});let total=carrinho.reduce((s,i)=>s+i.preco,0);msg+='Total: R$ '+total;window.open('https://wa.me/5596984164321?text='+msg,'_blank')}
-/* FOGOS DE ANO NOVO */
 const c=document.getElementById('fogos'),x=c.getContext('2d');let W,H,parts=[],rockets=[];
 function tam(){W=c.width=innerWidth;H=c.height=innerHeight}tam();addEventListener('resize',tam);
 const cores=['#ffcc00','#ffffff','#ffe680','#25D366','#ff9f1a'];
-function explodir(px,py){let cor=cores[Math.floor(Math.random()*cores.length)];for(let i=0;i<70;i++){let a=Math.random()*Math.PI*2,v=Math.random()*4.2+.6;parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,cor,r:Math.random()*2+1})}}
+function explodir(px,py){let cor=cores[Math.floor(Math.random()*cores.length)];for(let i=0;i<80;i++){let a=Math.random()*Math.PI*2,v=Math.random()*4.4+.6;parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,cor,r:Math.random()*2+1})}}
 function lancar(){rockets.push({x:Math.random()*W*.8+W*.1,y:H,vy:-(Math.random()*3+8),alvo:Math.random()*H*.35+50})}
-setInterval(lancar,650);lancar();setTimeout(lancar,300);setTimeout(lancar,600);
-function animar(){x.clearRect(0,0,W,H);
-rockets=rockets.filter(r=>{r.y+=r.vy;x.fillStyle='#ffcc00';x.beginPath();x.arc(r.x,r.y,2.5,0,7);x.fill();if(r.y<=r.alvo){explodir(r.x,r.y);return false}return true});
-parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life-=.012;x.globalAlpha=Math.max(p.life,0);x.fillStyle=p.cor;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();return p.life>0});
-x.globalAlpha=1;requestAnimationFrame(animar)}animar();
-addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')explodir(e.clientX,e.clientY)});
+setInterval(lancar,650);lancar();setTimeout(lancar,250);setTimeout(lancar,500);setTimeout(()=>explodir(innerWidth/2,innerHeight*.35),700);
+function animar(){x.clearRect(0,0,W,H);rockets=rockets.filter(r=>{r.y+=r.vy;x.fillStyle='#ffcc00';x.beginPath();x.arc(r.x,r.y,2.5,0,7);x.fill();if(r.y<=r.alvo){explodir(r.x,r.y);return false}return true});parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life-=.012;x.globalAlpha=Math.max(p.life,0);x.fillStyle=p.cor;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();return p.life>0});x.globalAlpha=1;requestAnimationFrame(animar)}animar();
 </script>
 </body>
 </html>
