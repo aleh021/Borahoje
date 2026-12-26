@@ -126,5 +126,45 @@ setInterval(lancar,480);
 [1600,1850,2100,2400,2750,3150].forEach((t,i)=>setTimeout(()=>explodir(innerWidth*(.18+i*.13),innerHeight*(.22+Math.random()*.2)),t));
 function animar(){x.clearRect(0,0,W,H);rockets=rockets.filter(r=>{r.y+=r.vy;x.fillStyle=cores[Math.floor(Math.random()*cores.length)];x.beginPath();x.arc(r.x,r.y,3,0,7);x.fill();if(r.y<=r.alvo){explodir(r.x,r.y);return false}return true});parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life-=.011;x.globalAlpha=Math.max(p.life,0);x.fillStyle=p.cor;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();return p.life>0});x.globalAlpha=1;requestAnimationFrame(animar)}animar();
 </script>
+<div id="entrada">
+  <video id="videoEntrada" src="entrada.mp4" playsinline loop style="display:none"></video>
+  <h1 id="nomeEntrada">BoraHoje<br>AP</h1>
+  <button id="btnEntrar">▶ ENTRAR</button>
+  <button id="btnPular">pular ›</button>
+</div>
+
+<style>
+#entrada{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .6s}
+#entrada.tocando{animation:fundo .86s infinite}
+@keyframes fundo{0%,100%{background:#000}30%{background:#062b00}60%{background:#000}}
+#nomeEntrada{color:#39ff14;font-size:17vw;text-align:center;line-height:.9;transform:rotate(-3deg);text-shadow:3px 3px 0 #000,-2px -2px 0 #000,0 0 25px #39ff14;opacity:0;font-family:Impact,sans-serif;letter-spacing:2px;margin:0}
+#nomeEntrada.pulsando{opacity:1;animation:pulso .43s infinite,glitch 1.7s infinite}
+@keyframes pulso{0%,100%{scale:1}30%{scale:1.14}60%{scale:.96}}
+@keyframes glitch{0%,92%,100%{translate:0}94%{translate:-7px 2px;color:#eaff00}97%{translate:7px -2px;color:#00e5ff}}
+#btnEntrar{background:#39ff14;color:#000;border:none;padding:18px 42px;font-size:24px;font-weight:900;border-radius:50px;box-shadow:0 0 30px #39ff14;animation:pulso .6s infinite}
+#btnPular{position:absolute;bottom:25px;right:20px;background:none;border:none;color:#fff;font-size:16px;opacity:0}
+</style>
+
+<script>
+const entrada=document.getElementById('entrada');
+const video=document.getElementById('videoEntrada');
+const nome=document.getElementById('nomeEntrada');
+const btn=document.getElementById('btnEntrar');
+const pular=document.getElementById('btnPular');
+
+function fechar(){
+  entrada.style.opacity='0';
+  setTimeout(()=>{entrada.remove();video.pause()},600);
+}
+btn.onclick=()=>{
+  btn.remove();
+  entrada.classList.add('tocando');
+  pular.style.opacity='1';
+  video.play();
+  nome.classList.add('pulsando');
+  setTimeout(fechar,7000);
+};
+pular.onclick=fechar;
+</script>
 </body>
 </html>
