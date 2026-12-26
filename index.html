@@ -12,32 +12,32 @@ body{background:#050505;color:#fff;padding-bottom:64px;overflow-x:hidden}
 header,.ano,.confia,.grid,.aviso,footer{position:relative;z-index:1}
 #entrada{position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;transition:opacity .7s;animation:tremeTela .55s 1.55s ease both}
 #entrada.sair{opacity:0;pointer-events:none}
-@keyframes tremeTela{0%,100%{transform:translate(0) rotate(0)}15%{transform:translate(-12px,7px) rotate(-1deg)}30%{transform:translate(11px,-8px) rotate(1deg)}45%{transform:translate(-9px,-6px)}60%{transform:translate(8px,6px)}80%{transform:translate(-4px,3px)}}
-.raios{position:absolute;width:150vmax;height:150vmax;background:repeating-conic-gradient(from 0deg,rgba(255,0,200,.20) 0 10deg,transparent 10deg 22deg,rgba(0,200,255,.20) 22deg 32deg,transparent 32deg 44deg,rgba(255,204,0,.22) 44deg 54deg,transparent 54deg 66deg,rgba(0,255,140,.18) 66deg 76deg,transparent 76deg 88deg);animation:girar 9s linear infinite;opacity:0;animation:girar 9s linear infinite,aparecer 1s .5s ease both}
-@keyframes girar{to{transform:rotate(360deg)}}
-@keyframes aparecer{to{opacity:1}}
-#entrada:before{content:"2027";position:absolute;font-size:150px;font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35);animation:zoom2027 4s ease both}
-@keyframes zoom2027{from{transform:scale(.6);opacity:0}35%{opacity:1}to{transform:scale(1.3);opacity:.8}}
-.contagem{position:absolute;font-size:110px;font-weight:900;color:#fff;text-shadow:0 0 35px #ff00c8,0 0 70px #00c3ff;animation:conta 1.5s ease both;z-index:3}
+@keyframes tremeTela{0%,100%{transform:translate(0)}15%{transform:translate(-12px,7px) rotate(-1deg)}30%{transform:translate(11px,-8px) rotate(1deg)}45%{transform:translate(-9px,-6px)}60%{transform:translate(8px,6px)}80%{transform:translate(-4px,3px)}}
+.raios{position:absolute;width:150vmax;height:150vmax;background:repeating-conic-gradient(from 0deg,rgba(255,0,200,.18) 0 10deg,transparent 10deg 22deg,rgba(0,200,255,.18) 22deg 32deg,transparent 32deg 44deg,rgba(255,204,0,.20) 44deg 54deg,transparent 54deg 66deg,rgba(0,255,140,.16) 66deg 76deg,transparent 76deg 88deg);animation:girar 10s linear infinite,aparecer 1s .5s ease both;opacity:0}
+@keyframes girar{to{transform:rotate(360deg)}}@keyframes aparecer{to{opacity:1}}
+/* DESENHO ANIMADO DO NOME NO FUNDO */
+.desenhoNome{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:1}
+.desenhoNome svg{width:115%;max-width:760px;overflow:visible;transform:rotate(-7deg)}
+.desenhoNome text{font-family:Arial Black,Arial,sans-serif;font-size:82px;font-weight:900;letter-spacing:1px;fill:rgba(255,255,255,.04);stroke-width:2.5;stroke-dasharray:900;stroke-dashoffset:900;animation:desenhar 3.2s .35s ease forwards,piscarNome 1.4s 3.4s ease-in-out infinite}
+.desenhoNome .linha1{stroke:#ff00c8;filter:drop-shadow(0 0 8px #ff00c8)}
+.desenhoNome .linha2{stroke:#00c3ff;filter:drop-shadow(0 0 8px #00c3ff);animation-delay:.65s,3.4s}
+@keyframes desenhar{to{stroke-dashoffset:0}}
+@keyframes piscarNome{0%,100%{opacity:.55}50%{opacity:1}}
+.doodle{position:absolute;z-index:1;font-size:38px;opacity:0;animation:flutuar 2.6s ease-in-out infinite,aparecer .6s ease both;filter:drop-shadow(0 0 10px rgba(255,255,255,.65))}
+@keyframes flutuar{0%,100%{transform:translateY(0) rotate(-8deg) scale(1)}50%{transform:translateY(-22px) rotate(9deg) scale(1.18)}}
+.contagem{position:absolute;font-size:110px;font-weight:900;color:#fff;text-shadow:0 0 35px #ff00c8,0 0 70px #00c3ff;animation:conta 1.5s ease both;z-index:4}
 @keyframes conta{0%{opacity:0;transform:scale(2.5)}18%{opacity:1;transform:scale(1)}32%{opacity:0;transform:scale(.5)}38%{opacity:0;transform:scale(2.5)}52%{opacity:1;transform:scale(1)}66%{opacity:0;transform:scale(.5)}72%{opacity:0;transform:scale(2.5)}86%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.4)}}
-.onda{position:absolute;left:50%;top:46%;width:120px;height:120px;border:4px solid #ff00c8;border-radius:50%;box-shadow:0 0 35px #00c3ff,inset 0 0 35px #ffcc00;transform:translate(-50%,-50%) scale(0);animation:onda 1.5s 1.55s ease-out both}
+.onda{position:absolute;left:50%;top:46%;width:120px;height:120px;border:4px solid #ff00c8;border-radius:50%;box-shadow:0 0 35px #00c3ff,inset 0 0 35px #ffcc00;transform:translate(-50%,-50%) scale(0);animation:onda 1.5s 1.55s ease-out both;z-index:2}
 @keyframes onda{0%{transform:translate(-50%,-50%) scale(0);opacity:1}100%{transform:translate(-50%,-50%) scale(7);opacity:0}}
-.logoEntrada{position:relative;z-index:2;font-size:44px;font-weight:900;letter-spacing:1px}
+.logoEntrada{position:relative;z-index:3;font-size:44px;font-weight:900}
 .logoEntrada i{font-style:normal;display:inline-block;opacity:0;animation:letra .55s cubic-bezier(.16,1.5,.3,1) both}
-.logoEntrada i:nth-child(1){color:#ff2e88;text-shadow:0 0 20px #ff2e88;animation-delay:1.55s}
-.logoEntrada i:nth-child(2){color:#ff9f1a;text-shadow:0 0 20px #ff9f1a;animation-delay:1.65s}
-.logoEntrada i:nth-child(3){color:#ffcc00;text-shadow:0 0 20px #ffcc00;animation-delay:1.75s}
-.logoEntrada i:nth-child(4){color:#00ff88;text-shadow:0 0 20px #00ff88;animation-delay:1.85s}
-.logoEntrada i:nth-child(5){color:#00c3ff;text-shadow:0 0 20px #00c3ff;animation-delay:1.95s}
-.logoEntrada i:nth-child(6){color:#7b2fff;text-shadow:0 0 20px #7b2fff;animation-delay:2.05s}
-.logoEntrada i:nth-child(7){color:#ff00c8;text-shadow:0 0 20px #ff00c8;animation-delay:2.15s}
-.logoEntrada i:nth-child(8){color:#fff;text-shadow:0 0 22px #fff;animation-delay:2.25s}
+.logoEntrada i:nth-child(1){color:#ff2e88;text-shadow:0 0 20px #ff2e88;animation-delay:1.55s}.logoEntrada i:nth-child(2){color:#ff9f1a;text-shadow:0 0 20px #ff9f1a;animation-delay:1.65s}.logoEntrada i:nth-child(3){color:#ffcc00;text-shadow:0 0 20px #ffcc00;animation-delay:1.75s}.logoEntrada i:nth-child(4){color:#00ff88;text-shadow:0 0 20px #00ff88;animation-delay:1.85s}.logoEntrada i:nth-child(5){color:#00c3ff;text-shadow:0 0 20px #00c3ff;animation-delay:1.95s}.logoEntrada i:nth-child(6){color:#7b2fff;text-shadow:0 0 20px #7b2fff;animation-delay:2.05s}.logoEntrada i:nth-child(7){color:#ff00c8;text-shadow:0 0 20px #ff00c8;animation-delay:2.15s}.logoEntrada i:nth-child(8){color:#fff;text-shadow:0 0 22px #fff;animation-delay:2.25s}
 .logoEntrada b{font-size:30px;opacity:0;background:linear-gradient(90deg,#ff2e88,#ffcc00,#00ff88,#00c3ff,#ff00c8);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:letra .55s 2.42s cubic-bezier(.16,1.5,.3,1) both,faixa 1.6s linear infinite}
 @keyframes letra{0%{opacity:0;transform:translateY(-150px) scale(2.6) rotate(-16deg)}60%{opacity:1;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:translateY(0) scale(1)}}
-.subEntrada{position:relative;z-index:2;margin-top:10px;color:#fff;font-weight:bold;letter-spacing:5px;font-size:12px;opacity:0;animation:subir .7s 2.7s ease both;text-shadow:0 0 14px #00c3ff}
-.anoEntrada{position:relative;z-index:2;margin-top:16px;color:#000;font-weight:900;font-size:14px;padding:10px 18px;border-radius:20px;opacity:0;background:linear-gradient(110deg,#ff2e88,#ffcc00,#00ff88,#00c3ff,#ff00c8);background-size:300% 100%;animation:subir .7s 2.95s ease both,faixa 1.8s linear infinite;box-shadow:0 0 34px rgba(255,0,200,.75)}
+.subEntrada{position:relative;z-index:3;margin-top:10px;font-weight:bold;letter-spacing:5px;font-size:12px;opacity:0;animation:subir .7s 2.7s ease both;text-shadow:0 0 14px #00c3ff}
+.anoEntrada{position:relative;z-index:3;margin-top:16px;color:#000;font-weight:900;font-size:14px;padding:10px 18px;border-radius:20px;opacity:0;background:linear-gradient(110deg,#ff2e88,#ffcc00,#00ff88,#00c3ff,#ff00c8);background-size:300% 100%;animation:subir .7s 2.95s ease both,faixa 1.8s linear infinite;box-shadow:0 0 34px rgba(255,0,200,.75)}
 @keyframes subir{from{opacity:0;transform:translateY(28px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
-.toque{position:relative;z-index:2;margin-top:18px;color:#ddd;font-size:11px;opacity:0;animation:subir .7s 3.25s ease both}
+.toque{position:relative;z-index:3;margin-top:18px;color:#ddd;font-size:11px;opacity:0;animation:subir .7s 3.25s ease both}
 .confete{position:absolute;top:-20px;width:9px;height:15px;z-index:2;animation:cair linear both}
 @keyframes cair{to{transform:translateY(115vh) rotate(760deg)}}
 header{text-align:center;padding:14px 10px 8px}
@@ -74,8 +74,14 @@ footer{text-align:center;padding:8px 16px 18px;font-size:12px;color:#aaa;line-he
 </head>
 <body>
 <div id="entrada" onclick="fecharEntrada()">
-<div class="raios"></div><div class="onda"></div>
-<div class="contagem" id="contagem">3</div>
+<div class="raios"></div>
+<div class="desenhoNome"><svg viewBox="0 0 700 260"><text class="linha1" x="50%" y="105" text-anchor="middle">BoraHoje</text><text class="linha2" x="50%" y="205" text-anchor="middle">AP</text></svg></div>
+<span class="doodle" style="left:7%;top:16%;animation-delay:.2s">👕</span>
+<span class="doodle" style="right:8%;top:18%;animation-delay:.5s">🩳</span>
+<span class="doodle" style="left:10%;bottom:18%;animation-delay:.8s">⭐</span>
+<span class="doodle" style="right:10%;bottom:20%;animation-delay:.35s">⚡</span>
+<span class="doodle" style="left:42%;top:9%;animation-delay:.65s">🎆</span>
+<div class="onda"></div><div class="contagem" id="contagem">3</div>
 <div class="logoEntrada"><i>B</i><i>o</i><i>r</i><i>a</i><i>H</i><i>o</i><i>j</i><i>e</i> <b>AP</b></div>
 <div class="subEntrada">LOJA ONLINE • MACAPÁ</div>
 <div class="anoEntrada">🎆 ANO NOVO 2027 🎆</div>
@@ -99,12 +105,11 @@ footer{text-align:center;padding:8px 16px 18px;font-size:12px;color:#aaa;line-he
 <script>
 let carrinho=[];
 const cores=['#ff2e88','#ff9f1a','#ffcc00','#00ff88','#00c3ff','#7b2fff','#ff00c8','#ffffff'];
-let cont=document.getElementById('contagem');
-setTimeout(()=>cont.innerText='2',500);setTimeout(()=>cont.innerText='1',1000);
+let cont=document.getElementById('contagem');setTimeout(()=>cont.innerText='2',500);setTimeout(()=>cont.innerText='1',1000);
 let entrada=document.getElementById('entrada');
-for(let i=0;i<90;i++){let d=document.createElement('div');d.className='confete';d.style.left=Math.random()*100+'vw';d.style.background=cores[i%cores.length];d.style.animationDuration=(Math.random()*1.8+2.2)+'s';d.style.animationDelay=(1.4+Math.random()*1.2)+'s';d.style.borderRadius=Math.random()>.5?'50%':'2px';entrada.appendChild(d)}
+for(let i=0;i<90;i++){let d=document.createElement('div');d.className='confete';d.style.left=Math.random()*100+'vw';d.style.background=cores[i%cores.length];d.style.animationDuration=(Math.random()*1.8+2.2)+'s';d.style.animationDelay=(1.4+Math.random()*1.2)+'s';entrada.appendChild(d)}
 function fecharEntrada(){let e=document.getElementById('entrada');if(!e||e.classList.contains('sair'))return;e.classList.add('sair');for(let i=0;i<7;i++)setTimeout(()=>explodir(Math.random()*innerWidth,Math.random()*innerHeight*.5+50),i*110);setTimeout(()=>e.remove(),750)}
-setTimeout(fecharEntrada,4800);
+setTimeout(fecharEntrada,5200);
 function abrir(src){document.getElementById('imgGrande').src=src;document.getElementById('modal').style.display='flex'}
 function sel(btn){let d=btn.parentElement;d.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel')}
 function add(nome,preco,btn){let card=btn.closest('.card');let tamSel=card.querySelector('.tam .sel');if(!tamSel){alert('Escolhe o tamanho primeiro!');return}let tam=tamSel.innerText;carrinho.push({nome,tam,preco});atualizar();explodir(innerWidth/2,innerHeight/3);alert(nome+' - Tam '+tam+' adicionado!')}
