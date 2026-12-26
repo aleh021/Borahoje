@@ -146,25 +146,40 @@ function animar(){x.clearRect(0,0,W,H);rockets=rockets.filter(r=>{r.y+=r.vy;x.fi
 </style>
 
 <script>
-const entrada=document.getElementById('entrada');
-const video=document.getElementById('videoEntrada');
-const nome=document.getElementById('nomeEntrada');
-const btn=document.getElementById('btnEntrar');
-const pular=document.getElementById('btnPular');
+<div id="entradaBH">
+  <video id="videoBH" src="entrada.mp4" playsinline loop style="position:absolute;width:1px;height:1px;opacity:0"></video>
+  <h1 id="nomeBH">BoraHoje<br>AP</h1>
+  <button id="btnBH" onclick="entrarBH()">▶ ENTRAR</button>
+  <button id="pularBH" onclick="fecharBH()">pular ›</button>
+</div>
 
-function fechar(){
-  entrada.style.opacity='0';
-  setTimeout(()=>{entrada.remove();video.pause()},600);
+<style>
+#entradaBH{position:fixed;inset:0;background:#000;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .6s}
+#entradaBH.tocando{animation:fundoBH .86s infinite}
+@keyframes fundoBH{0%,100%{background:#000}30%{background:#062b00}60%{background:#000}}
+#nomeBH{color:#39ff14;font-size:17vw;text-align:center;line-height:.9;transform:rotate(-3deg);text-shadow:3px 3px 0 #000,-2px -2px 0 #000,0 0 25px #39ff14;opacity:0;font-family:Impact,sans-serif;letter-spacing:2px;margin:0}
+#nomeBH.pulsando{opacity:1;animation:pulsoBH .43s infinite,glitchBH 1.7s infinite}
+@keyframes pulsoBH{0%,100%{scale:1}30%{scale:1.14}60%{scale:.96}}
+@keyframes glitchBH{0%,92%,100%{translate:0}94%{translate:-7px 2px;color:#eaff00}97%{translate:7px -2px;color:#00e5ff}}
+#btnBH{background:#39ff14;color:#000;border:none;padding:18px 42px;font-size:24px;font-weight:900;border-radius:50px;box-shadow:0 0 30px #39ff14;animation:pulsoBH .6s infinite;width:auto}
+#pularBH{position:absolute;bottom:25px;right:20px;background:none;border:none;color:#fff;font-size:16px;opacity:0;width:auto}
+</style>
+
+<script>
+function fecharBH(){
+  var e=document.getElementById('entradaBH');
+  var v=document.getElementById('videoBH');
+  e.style.opacity='0';
+  setTimeout(function(){e.remove();v.pause()},600);
 }
-btn.onclick=()=>{
-  btn.remove();
-  entrada.classList.add('tocando');
-  pular.style.opacity='1';
-  video.play();
-  nome.classList.add('pulsando');
-  setTimeout(fechar,7000);
-};
-pular.onclick=fechar;
+function entrarBH(){
+  document.getElementById('btnBH').remove();
+  document.getElementById('entradaBH').classList.add('tocando');
+  document.getElementById('pularBH').style.opacity='1';
+  document.getElementById('videoBH').play();
+  document.getElementById('nomeBH').classList.add('pulsando');
+  setTimeout(fecharBH,7000);
+}
 </script>
 </body>
 </html>
