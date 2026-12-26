@@ -166,19 +166,5 @@ function animar(){x.clearRect(0,0,W,H);rockets=rockets.filter(r=>{r.y+=r.vy;x.fi
 </style>
 
 <script>
-function fecharBH(){
-  var e=document.getElementById('entradaBH');
-  var v=document.getElementById('videoBH');
-  e.style.opacity='0';
-  setTimeout(function(){e.remove();v.pause()},600);
-}
-function entrarBH(){
-  document.getElementById('btnBH').remove();
-  document.getElementById('entradaBH').classList.add('tocando');
-  document.getElementById('pularBH').style.opacity='1';
-  document.getElementById('videoBH').play();
-  document.getElementById('nomeBH').classList.add('pulsando');
-  setTimeout(fecharBH,7000);
-}
 </body>
 </html>
