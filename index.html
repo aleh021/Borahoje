@@ -10,31 +10,41 @@
 body{background:#050505;color:#fff;padding-bottom:64px;overflow-x:hidden}
 #fogos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:210}
 header,.ano,.confia,.grid,.aviso,footer{position:relative;z-index:1}
-/* ENTRADA CINEMATOGRÁFICA */
-#entrada{position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;transition:opacity .7s}
+#entrada{position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;transition:opacity .7s;animation:tremeTela .55s 1.55s ease both}
 #entrada.sair{opacity:0;pointer-events:none}
-#entrada:before{content:"2027";position:absolute;font-size:150px;font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(255,204,0,.28);letter-spacing:4px;animation:zoom2027 3.4s ease both}
-@keyframes zoom2027{from{transform:scale(.6);opacity:0}35%{opacity:1}to{transform:scale(1.25);opacity:.75}}
-.luz{position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 30px 18px #ffcc00,0 0 90px 45px rgba(255,204,0,.65);animation:luz 1s ease both}
-@keyframes luz{0%{transform:scale(0);opacity:0}45%{transform:scale(1.6);opacity:1}100%{transform:scale(9);opacity:0}}
-.onda{position:absolute;left:50%;top:46%;width:120px;height:120px;border:3px solid #ffcc00;border-radius:50%;transform:translate(-50%,-50%) scale(0);animation:onda 1.5s 1.25s ease-out both}
-@keyframes onda{0%{transform:translate(-50%,-50%) scale(0);opacity:1}100%{transform:translate(-50%,-50%) scale(6);opacity:0}}
-.logoEntrada{position:relative;font-size:43px;font-weight:900;letter-spacing:1px;animation:tremer .45s 1.28s ease both}
-.logoEntrada i{font-style:normal;display:inline-block;opacity:0;animation:letra .55s cubic-bezier(.16,1.5,.3,1) both;text-shadow:0 0 18px rgba(255,204,0,.65)}
-.logoEntrada i:nth-child(1){animation-delay:.35s}.logoEntrada i:nth-child(2){animation-delay:.47s}.logoEntrada i:nth-child(3){animation-delay:.59s}.logoEntrada i:nth-child(4){animation-delay:.71s}.logoEntrada i:nth-child(5){color:#ffcc00;animation-delay:.83s}.logoEntrada i:nth-child(6){color:#ffcc00;animation-delay:.95s}.logoEntrada i:nth-child(7){color:#ffcc00;animation-delay:1.07s}.logoEntrada i:nth-child(8){color:#ffcc00;animation-delay:1.19s}
-.logoEntrada b{color:#ffcc00;font-size:30px;opacity:0;animation:letra .55s 1.38s cubic-bezier(.16,1.5,.3,1) both}
-@keyframes letra{0%{opacity:0;transform:translateY(-130px) scale(2.4) rotate(-14deg)}60%{opacity:1;transform:translateY(8px) scale(.92)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes tremer{0%,100%{transform:translate(0)}25%{transform:translate(-4px,2px)}50%{transform:translate(4px,-2px)}75%{transform:translate(-2px,-1px)}}
-.subEntrada{position:relative;margin-top:10px;color:#ffe680;font-weight:bold;letter-spacing:5px;font-size:12px;opacity:0;animation:subir .7s 1.65s ease both}
-.anoEntrada{position:relative;margin-top:16px;background:linear-gradient(110deg,#8a6500,#ffcc00,#fff8c9,#ffcc00);background-size:220% 100%;color:#000;font-weight:900;font-size:14px;padding:10px 18px;border-radius:20px;opacity:0;animation:subir .7s 1.9s ease both,faixa 2.4s linear infinite;box-shadow:0 0 30px rgba(255,204,0,.8)}
+@keyframes tremeTela{0%,100%{transform:translate(0) rotate(0)}15%{transform:translate(-12px,7px) rotate(-1deg)}30%{transform:translate(11px,-8px) rotate(1deg)}45%{transform:translate(-9px,-6px)}60%{transform:translate(8px,6px)}80%{transform:translate(-4px,3px)}}
+.raios{position:absolute;width:150vmax;height:150vmax;background:repeating-conic-gradient(from 0deg,rgba(255,0,200,.20) 0 10deg,transparent 10deg 22deg,rgba(0,200,255,.20) 22deg 32deg,transparent 32deg 44deg,rgba(255,204,0,.22) 44deg 54deg,transparent 54deg 66deg,rgba(0,255,140,.18) 66deg 76deg,transparent 76deg 88deg);animation:girar 9s linear infinite;opacity:0;animation:girar 9s linear infinite,aparecer 1s .5s ease both}
+@keyframes girar{to{transform:rotate(360deg)}}
+@keyframes aparecer{to{opacity:1}}
+#entrada:before{content:"2027";position:absolute;font-size:150px;font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35);animation:zoom2027 4s ease both}
+@keyframes zoom2027{from{transform:scale(.6);opacity:0}35%{opacity:1}to{transform:scale(1.3);opacity:.8}}
+.contagem{position:absolute;font-size:110px;font-weight:900;color:#fff;text-shadow:0 0 35px #ff00c8,0 0 70px #00c3ff;animation:conta 1.5s ease both;z-index:3}
+@keyframes conta{0%{opacity:0;transform:scale(2.5)}18%{opacity:1;transform:scale(1)}32%{opacity:0;transform:scale(.5)}38%{opacity:0;transform:scale(2.5)}52%{opacity:1;transform:scale(1)}66%{opacity:0;transform:scale(.5)}72%{opacity:0;transform:scale(2.5)}86%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.4)}}
+.onda{position:absolute;left:50%;top:46%;width:120px;height:120px;border:4px solid #ff00c8;border-radius:50%;box-shadow:0 0 35px #00c3ff,inset 0 0 35px #ffcc00;transform:translate(-50%,-50%) scale(0);animation:onda 1.5s 1.55s ease-out both}
+@keyframes onda{0%{transform:translate(-50%,-50%) scale(0);opacity:1}100%{transform:translate(-50%,-50%) scale(7);opacity:0}}
+.logoEntrada{position:relative;z-index:2;font-size:44px;font-weight:900;letter-spacing:1px}
+.logoEntrada i{font-style:normal;display:inline-block;opacity:0;animation:letra .55s cubic-bezier(.16,1.5,.3,1) both}
+.logoEntrada i:nth-child(1){color:#ff2e88;text-shadow:0 0 20px #ff2e88;animation-delay:1.55s}
+.logoEntrada i:nth-child(2){color:#ff9f1a;text-shadow:0 0 20px #ff9f1a;animation-delay:1.65s}
+.logoEntrada i:nth-child(3){color:#ffcc00;text-shadow:0 0 20px #ffcc00;animation-delay:1.75s}
+.logoEntrada i:nth-child(4){color:#00ff88;text-shadow:0 0 20px #00ff88;animation-delay:1.85s}
+.logoEntrada i:nth-child(5){color:#00c3ff;text-shadow:0 0 20px #00c3ff;animation-delay:1.95s}
+.logoEntrada i:nth-child(6){color:#7b2fff;text-shadow:0 0 20px #7b2fff;animation-delay:2.05s}
+.logoEntrada i:nth-child(7){color:#ff00c8;text-shadow:0 0 20px #ff00c8;animation-delay:2.15s}
+.logoEntrada i:nth-child(8){color:#fff;text-shadow:0 0 22px #fff;animation-delay:2.25s}
+.logoEntrada b{font-size:30px;opacity:0;background:linear-gradient(90deg,#ff2e88,#ffcc00,#00ff88,#00c3ff,#ff00c8);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:letra .55s 2.42s cubic-bezier(.16,1.5,.3,1) both,faixa 1.6s linear infinite}
+@keyframes letra{0%{opacity:0;transform:translateY(-150px) scale(2.6) rotate(-16deg)}60%{opacity:1;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.subEntrada{position:relative;z-index:2;margin-top:10px;color:#fff;font-weight:bold;letter-spacing:5px;font-size:12px;opacity:0;animation:subir .7s 2.7s ease both;text-shadow:0 0 14px #00c3ff}
+.anoEntrada{position:relative;z-index:2;margin-top:16px;color:#000;font-weight:900;font-size:14px;padding:10px 18px;border-radius:20px;opacity:0;background:linear-gradient(110deg,#ff2e88,#ffcc00,#00ff88,#00c3ff,#ff00c8);background-size:300% 100%;animation:subir .7s 2.95s ease both,faixa 1.8s linear infinite;box-shadow:0 0 34px rgba(255,0,200,.75)}
 @keyframes subir{from{opacity:0;transform:translateY(28px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
-.toque{position:relative;margin-top:20px;color:#999;font-size:11px;opacity:0;animation:subir .7s 2.25s ease both}
+.toque{position:relative;z-index:2;margin-top:18px;color:#ddd;font-size:11px;opacity:0;animation:subir .7s 3.25s ease both}
+.confete{position:absolute;top:-20px;width:9px;height:15px;z-index:2;animation:cair linear both}
+@keyframes cair{to{transform:translateY(115vh) rotate(760deg)}}
 header{text-align:center;padding:14px 10px 8px}
-header h1{font-size:28px;animation:brilho 2.2s ease-in-out infinite}header h1 span{color:#ffcc00}
+header h1{font-size:28px;background:linear-gradient(90deg,#ff2e88,#ffcc00,#00ff88,#00c3ff,#ff00c8,#ff2e88);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:faixa 3s linear infinite}
 header p{color:#ddd;font-size:12px;margin-top:2px}
-@keyframes brilho{0%,100%{text-shadow:0 0 6px rgba(255,204,0,.35)}50%{text-shadow:0 0 18px rgba(255,204,0,.95)}}
-.ano{margin:6px 12px 0;color:#000;text-align:center;font-weight:bold;font-size:13px;padding:9px;border-radius:20px;background:linear-gradient(110deg,#8a6500,#ffcc00,#fff8c9,#ffcc00,#8a6500);background-size:220% 100%;animation:faixa 2.8s linear infinite}
-@keyframes faixa{to{background-position:220% 0}}
+.ano{margin:6px 12px 0;color:#000;text-align:center;font-weight:bold;font-size:13px;padding:9px;border-radius:20px;background:linear-gradient(110deg,#ff2e88,#ffcc00,#00ff88,#00c3ff,#ff00c8);background-size:300% 100%;animation:faixa 2.6s linear infinite}
+@keyframes faixa{to{background-position:300% 0}}
 .confia{display:flex;gap:6px;padding:10px 12px 2px;overflow-x:auto;scrollbar-width:none}.confia::-webkit-scrollbar{display:none}
 .confia span{white-space:nowrap;background:rgba(23,23,23,.92);border:1px solid #333;padding:6px 9px;border-radius:20px;font-size:11px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px}
@@ -46,7 +56,7 @@ header p{color:#ddd;font-size:12px;margin-top:2px}
 .tam button{background:#222;color:#fff;border:1px solid #444;padding:5px 7px;border-radius:7px;font-size:11px;cursor:pointer}
 .tam button.sel{background:#ffcc00;color:#000;border-color:#ffcc00;font-weight:bold}
 .btn{background:#25D366;color:#fff;border:none;width:calc(100% - 18px);margin:0 9px 9px;padding:9px;border-radius:9px;font-weight:bold;font-size:13px;cursor:pointer}
-.destaque{border:2px solid #ffcc00;box-shadow:0 0 16px rgba(255,204,0,.5)}
+.destaque{border:2px solid #ff00c8;box-shadow:0 0 18px rgba(255,0,200,.55)}
 .selo{position:absolute;top:7px;left:7px;background:#ffcc00;color:#000;font-size:10px;font-weight:bold;padding:4px 8px;border-radius:20px;z-index:2}
 .aviso{background:rgba(20,20,20,.96);margin:2px 12px 12px;padding:12px;border-radius:14px;border:1px solid #2a2a2a;line-height:1.55;font-size:12px}.aviso b{color:#ffcc00}
 footer{text-align:center;padding:8px 16px 18px;font-size:12px;color:#aaa;line-height:1.6}footer a{color:#ffcc00}
@@ -64,14 +74,15 @@ footer{text-align:center;padding:8px 16px 18px;font-size:12px;color:#aaa;line-he
 </head>
 <body>
 <div id="entrada" onclick="fecharEntrada()">
-<div class="luz"></div><div class="onda"></div>
+<div class="raios"></div><div class="onda"></div>
+<div class="contagem" id="contagem">3</div>
 <div class="logoEntrada"><i>B</i><i>o</i><i>r</i><i>a</i><i>H</i><i>o</i><i>j</i><i>e</i> <b>AP</b></div>
 <div class="subEntrada">LOJA ONLINE • MACAPÁ</div>
 <div class="anoEntrada">🎆 ANO NOVO 2027 🎆</div>
 <div class="toque">Toque pra entrar</div>
 </div>
 <canvas id="fogos"></canvas>
-<header><h1>Bora<span>Hoje</span> AP ✨</h1><p>Loja online em Macapá - AP</p></header>
+<header><h1>BoraHoje AP ✨</h1><p>Loja online em Macapá - AP</p></header>
 <div class="ano">🎆 ANO NOVO • Comece 2027 de roupa nova 🎆</div>
 <div class="confia"><span>🔒 Compra segura</span><span>⚡ Entrega rápida</span><span>💚 Pagamento no Pix</span><span>🛍️ Direto com o dono</span></div>
 <div class="grid">
@@ -87,8 +98,13 @@ footer{text-align:center;padding:8px 16px 18px;font-size:12px;color:#aaa;line-he
 <div class="carrinho"><span id="resumo">🛒 0 itens | R$ 0,00</span><button onclick="verCarrinho()">Ver Carrinho</button></div>
 <script>
 let carrinho=[];
-function fecharEntrada(){let e=document.getElementById('entrada');if(!e||e.classList.contains('sair'))return;e.classList.add('sair');for(let i=0;i<5;i++)setTimeout(()=>explodir(Math.random()*innerWidth,Math.random()*innerHeight*.45+60),i*130);setTimeout(()=>e.remove(),750)}
-setTimeout(fecharEntrada,3900);
+const cores=['#ff2e88','#ff9f1a','#ffcc00','#00ff88','#00c3ff','#7b2fff','#ff00c8','#ffffff'];
+let cont=document.getElementById('contagem');
+setTimeout(()=>cont.innerText='2',500);setTimeout(()=>cont.innerText='1',1000);
+let entrada=document.getElementById('entrada');
+for(let i=0;i<90;i++){let d=document.createElement('div');d.className='confete';d.style.left=Math.random()*100+'vw';d.style.background=cores[i%cores.length];d.style.animationDuration=(Math.random()*1.8+2.2)+'s';d.style.animationDelay=(1.4+Math.random()*1.2)+'s';d.style.borderRadius=Math.random()>.5?'50%':'2px';entrada.appendChild(d)}
+function fecharEntrada(){let e=document.getElementById('entrada');if(!e||e.classList.contains('sair'))return;e.classList.add('sair');for(let i=0;i<7;i++)setTimeout(()=>explodir(Math.random()*innerWidth,Math.random()*innerHeight*.5+50),i*110);setTimeout(()=>e.remove(),750)}
+setTimeout(fecharEntrada,4800);
 function abrir(src){document.getElementById('imgGrande').src=src;document.getElementById('modal').style.display='flex'}
 function sel(btn){let d=btn.parentElement;d.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel')}
 function add(nome,preco,btn){let card=btn.closest('.card');let tamSel=card.querySelector('.tam .sel');if(!tamSel){alert('Escolhe o tamanho primeiro!');return}let tam=tamSel.innerText;carrinho.push({nome,tam,preco});atualizar();explodir(innerWidth/2,innerHeight/3);alert(nome+' - Tam '+tam+' adicionado!')}
@@ -99,14 +115,11 @@ function limpar(){carrinho=[];atualizar()}
 function finalizar(){if(carrinho.length==0){alert('Carrinho vazio!');return}let msg='Olá BoraHoje AP! Quero pedir:%0A';carrinho.forEach(i=>{msg+='- '+i.nome+' Tam '+i.tam+' - R$ '+i.preco+'%0A'});let total=carrinho.reduce((s,i)=>s+i.preco,0);msg+='Total: R$ '+total;window.open('https://wa.me/5596984164321?text='+msg,'_blank')}
 const c=document.getElementById('fogos'),x=c.getContext('2d');let W,H,parts=[],rockets=[];
 function tam(){W=c.width=innerWidth;H=c.height=innerHeight}tam();addEventListener('resize',tam);
-const cores=['#ffcc00','#ffffff','#ffe680','#25D366','#ff9f1a'];
-function explodir(px,py){let cor=cores[Math.floor(Math.random()*cores.length)];for(let i=0;i<90;i++){let a=Math.random()*Math.PI*2,v=Math.random()*4.8+.6;parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,cor,r:Math.random()*2.2+1})}}
-function lancar(){rockets.push({x:Math.random()*W*.8+W*.1,y:H,vy:-(Math.random()*3+8),alvo:Math.random()*H*.35+50})}
-setInterval(lancar,700);
-setTimeout(()=>explodir(innerWidth*.25,innerHeight*.3),1350);
-setTimeout(()=>explodir(innerWidth*.75,innerHeight*.28),1550);
-setTimeout(()=>explodir(innerWidth/2,innerHeight*.2),1800);
-function animar(){x.clearRect(0,0,W,H);rockets=rockets.filter(r=>{r.y+=r.vy;x.fillStyle='#ffcc00';x.beginPath();x.arc(r.x,r.y,2.5,0,7);x.fill();if(r.y<=r.alvo){explodir(r.x,r.y);return false}return true});parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life-=.011;x.globalAlpha=Math.max(p.life,0);x.fillStyle=p.cor;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();return p.life>0});x.globalAlpha=1;requestAnimationFrame(animar)}animar();
+function explodir(px,py){for(let i=0;i<110;i++){let a=Math.random()*Math.PI*2,v=Math.random()*5.2+.6;parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,cor:cores[Math.floor(Math.random()*cores.length)],r:Math.random()*2.4+1})}}
+function lancar(){rockets.push({x:Math.random()*W*.85+W*.07,y:H,vy:-(Math.random()*3+8),alvo:Math.random()*H*.4+45})}
+setInterval(lancar,480);
+[1600,1850,2100,2400,2750,3150].forEach((t,i)=>setTimeout(()=>explodir(innerWidth*(.18+i*.13),innerHeight*(.22+Math.random()*.2)),t));
+function animar(){x.clearRect(0,0,W,H);rockets=rockets.filter(r=>{r.y+=r.vy;x.fillStyle=cores[Math.floor(Math.random()*cores.length)];x.beginPath();x.arc(r.x,r.y,3,0,7);x.fill();if(r.y<=r.alvo){explodir(r.x,r.y);return false}return true});parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life-=.011;x.globalAlpha=Math.max(p.life,0);x.fillStyle=p.cor;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();return p.life>0});x.globalAlpha=1;requestAnimationFrame(animar)}animar();
 </script>
 </body>
 </html>
