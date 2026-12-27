@@ -4,145 +4,186 @@
 <meta name="google-site-verification" content="gHJN4CAaV1c2dy8ix186tphvFztJ86tQAf8QeiOBz54" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BoraHoje AP - Loja</title>
+<title>BoraHoje AP - Black Premium</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <style>
-body{margin:0;background:#07131f;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
+body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
 .gigante{font-size:20vw;line-height:.8;font-weight:900;letter-spacing:-.05em;font-style:italic}
+.ouro{color:#d4af37}
 .revela{opacity:0;transform:translateY(55px);transition:.9s}.revela.on{opacity:1;transform:none}
 .semBarra::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body>
 
-<section class="relative overflow-hidden" style="background:radial-gradient(circle at 50% 35%,#7fc4ee,#1d5f8f 55%,#07131f)">
-<header class="flex justify-between px-5 py-4 text-[11px] font-bold relative z-20">
-<span>BORAHOJE AP®</span><span>LOJA&nbsp;&nbsp;COLEÇÃO&nbsp;&nbsp;CONTATO</span>
-<a href="https://wa.me/5596984164321" class="bg-orange-500 px-3 py-1 rounded-full">WhatsApp</a>
+<section class="relative overflow-hidden" style="background:radial-gradient(circle at 50% 32%,#2b2b2b,#000 68%)">
+<header class="flex justify-between px-5 py-4 text-[11px] font-bold relative z-20 tracking-widest">
+<span>BORAHOJE <span class="ouro">AP®</span></span><span class="text-zinc-400">BLACK PREMIUM</span>
+<a href="https://wa.me/5596984164321" class="bg-[#d4af37] text-black px-3 py-1 rounded-full">WhatsApp</a>
 </header>
 
-<div class="relative h-[560px]">
-<h1 class="gigante absolute inset-x-0 top-16 text-center z-0">BORA</h1>
+<div class="relative h-[590px]">
+<h1 class="gigante absolute inset-x-0 top-14 text-center z-0 text-zinc-800">BORA</h1>
 <div id="cilindro" class="absolute inset-0 z-10" style="touch-action:pan-y"></div>
-<h1 class="gigante absolute inset-x-0 top-[300px] text-center z-20 pointer-events-none" style="-webkit-text-stroke:2px #fff;color:transparent">HOJE</h1>
-<p class="absolute bottom-5 inset-x-0 text-center text-xs z-20">← arrasta pra girar →</p>
+<h1 class="gigante absolute inset-x-0 top-[330px] text-center z-20 pointer-events-none" style="-webkit-text-stroke:2px #d4af37;color:transparent">HOJE</h1>
+<p class="absolute bottom-5 inset-x-0 text-center text-[11px] tracking-[.35em] text-zinc-500 z-20">ARRASTA PRA GIRAR</p>
 </div>
 </section>
 
-<section class="bg-white text-black px-5 py-14">
-<h2 class="text-5xl font-black leading-[.9] revela">FEITO PRA<br>QUEM NÃO<br>PARA.</h2>
-<img src="kit3.jpg" class="w-full h-96 object-cover mt-8 revela">
-<div class="flex justify-between items-center mt-4">
-<div><b class="text-2xl">KIT PRINCIPAL</b><p class="text-zinc-500">R$ 350</p></div>
-<a href="https://wa.me/5596984164321?text=Quero%20o%20Kit%20de%20R$350" class="bg-orange-500 text-white px-6 py-3 rounded-full font-bold">Comprar</a>
+<section class="px-5 py-16 bg-black border-t border-zinc-900">
+<p class="ouro text-xs tracking-[.4em] font-bold">PEÇA PRINCIPAL</p>
+<h2 class="text-5xl font-black leading-[.9] mt-3 revela">FEITO PRA<br>QUEM NÃO<br>PARA.</h2>
+<div class="relative mt-8 revela">
+<div class="absolute -inset-3 rounded-3xl" style="background:radial-gradient(circle,#d4af3755,transparent 70%)"></div>
+<img src="kit3.jpg" class="relative w-full h-[430px] object-cover rounded-2xl border border-zinc-800">
+<div class="absolute right-4 bottom-4 bg-black/85 border border-[#d4af37] px-4 py-2 rounded-xl">
+<p class="text-[10px] tracking-widest text-zinc-400">KIT</p><p class="text-2xl font-black ouro">R$ 350</p>
 </div>
+</div>
+<a href="https://wa.me/5596984164321?text=Quero%20o%20Kit%20de%20R$350" class="block text-center bg-[#d4af37] text-black font-black py-4 rounded-full mt-6">Comprar o kit</a>
 </section>
 
-<section class="px-5 py-16" style="background:radial-gradient(circle at 50% 60%,#155e8a,#050d16 70%)">
-<p class="text-orange-400 text-xs font-bold">BORAHOJE AP</p>
-<h2 class="text-5xl font-black leading-[.9]">SISTEMA<br>DE ROTAÇÃO</h2>
-<p class="text-zinc-400 text-sm mt-3">Aperta numa peça e ela vem pro centro.</p>
+<section class="px-5 py-16 bg-zinc-950 border-t border-zinc-900">
+<p class="ouro text-xs tracking-[.4em] font-bold">BORAHOJE AP</p>
+<h2 class="text-5xl font-black leading-[.9] mt-2">SISTEMA<br>DE ROTAÇÃO</h2>
+<p class="text-zinc-500 text-sm mt-3">Aperta numa peça e ela vem pro centro girando.</p>
 
-<div class="relative h-[430px] mt-8" style="perspective:900px">
-<img id="pecaCentro" src="kit3.jpg" class="absolute left-1/2 top-0 w-52 h-80 object-cover shadow-2xl transition-all duration-700" style="transform:translateX(-50%)">
-<img src="camisa1.jpg" class="absolute left-0 top-16 w-28 h-44 object-cover opacity-50 -rotate-6">
-<img src="camisa2.jpg" class="absolute right-0 top-16 w-28 h-44 object-cover opacity-50 rotate-6">
+<div class="relative h-[450px] mt-8" style="perspective:1000px">
+<div class="absolute left-1/2 bottom-16 -translate-x-1/2 w-64 h-10 rounded-full" style="background:radial-gradient(ellipse,#d4af3766,transparent 70%)"></div>
+<img id="pecaCentro" src="kit3.jpg" class="absolute left-1/2 top-0 w-52 h-80 object-cover rounded-xl border border-zinc-700 shadow-2xl transition-all duration-700" style="transform:translateX(-50%)">
+<img src="camisa1.jpg" class="absolute left-0 top-20 w-24 h-40 object-cover rounded-lg opacity-40 -rotate-6">
+<img src="camisa2.jpg" class="absolute right-0 top-20 w-24 h-40 object-cover rounded-lg opacity-40 rotate-6">
 <div class="absolute bottom-0 inset-x-0 text-center">
-<b id="nomeCentro" class="text-2xl">KIT</b>
-<p id="precoCentro" class="text-orange-400 font-bold">R$ 350</p>
+<b id="nomeCentro" class="text-2xl tracking-widest">KIT</b>
+<p id="precoCentro" class="ouro font-black text-xl">R$ 350</p>
 </div>
 </div>
 
 <div class="grid grid-cols-4 gap-2 mt-4 text-center text-[11px] font-bold">
-<button onclick="trocar('kit3.jpg','KIT','R$ 350')" class="bg-white/10 py-3 rounded">KIT</button>
-<button onclick="trocar('bermuda.jpg','BERMUDA','R$ 150')" class="bg-white/10 py-3 rounded">BERMUDA</button>
-<button onclick="trocar('camisa1.jpg','CAMISA 1','R$ 120')" class="bg-white/10 py-3 rounded">CAMISA 1</button>
-<button onclick="trocar('camisa2.jpg','CAMISA 2','R$ 120')" class="bg-white/10 py-3 rounded">CAMISA 2</button>
+<button onclick="trocar('kit3.jpg','KIT','R$ 350')" class="bg-zinc-900 border border-zinc-800 py-3 rounded-lg">KIT</button>
+<button onclick="trocar('bermuda.jpg','BERMUDA','R$ 150')" class="bg-zinc-900 border border-zinc-800 py-3 rounded-lg">BERMUDA</button>
+<button onclick="trocar('camisa1.jpg','CAMISA 1','R$ 120')" class="bg-zinc-900 border border-zinc-800 py-3 rounded-lg">CAMISA 1</button>
+<button onclick="trocar('camisa2.jpg','CAMISA 2','R$ 120')" class="bg-zinc-900 border border-zinc-800 py-3 rounded-lg">CAMISA 2</button>
 </div>
-<a id="btnCentro" href="https://wa.me/5596984164321?text=Quero%20o%20KIT%20de%20R$350" class="block text-center bg-orange-500 font-bold py-4 rounded mt-4">Comprar no WhatsApp</a>
+<a id="btnCentro" href="https://wa.me/5596984164321?text=Quero%20o%20KIT%20de%20R$350" class="block text-center bg-[#d4af37] text-black font-black py-4 rounded-full mt-4">Comprar no WhatsApp</a>
 </section>
 
-<section class="bg-zinc-100 text-black py-14 overflow-hidden">
-<h2 class="text-6xl font-black px-5">NOVA<br>COLEÇÃO</h2>
+<section class="bg-black py-16 overflow-hidden border-t border-zinc-900">
+<p class="ouro text-xs tracking-[.4em] font-bold px-5">NOVA COLEÇÃO</p>
+<h2 class="text-6xl font-black px-5 mt-2">COLEÇÃO<br><span class="text-zinc-700">BLACK</span></h2>
 <div class="flex gap-4 overflow-x-auto semBarra px-5 mt-8 pb-2">
-<div class="shrink-0 w-56"><img src="kit3.jpg" class="w-56 h-72 object-cover"><b>KIT</b><p>R$ 350</p></div>
-<div class="shrink-0 w-56"><img src="bermuda.jpg" class="w-56 h-72 object-cover"><b>BERMUDA</b><p>R$ 150</p></div>
-<div class="shrink-0 w-56"><img src="camisa1.jpg" class="w-56 h-72 object-cover"><b>CAMISA 1</b><p>R$ 120</p></div>
-<div class="shrink-0 w-56"><img src="camisa2.jpg" class="w-56 h-72 object-cover"><b>CAMISA 2</b><p>R$ 120</p></div>
+<div class="shrink-0 w-56"><img src="kit3.jpg" class="w-56 h-72 object-cover rounded-xl border border-zinc-800"><b class="block mt-3">KIT</b><p class="ouro font-bold">R$ 350</p></div>
+<div class="shrink-0 w-56"><img src="bermuda.jpg" class="w-56 h-72 object-cover rounded-xl border border-zinc-800"><b class="block mt-3">BERMUDA</b><p class="ouro font-bold">R$ 150</p></div>
+<div class="shrink-0 w-56"><img src="camisa1.jpg" class="w-56 h-72 object-cover rounded-xl border border-zinc-800"><b class="block mt-3">CAMISA 1</b><p class="ouro font-bold">R$ 120</p></div>
+<div class="shrink-0 w-56"><img src="camisa2.jpg" class="w-56 h-72 object-cover rounded-xl border border-zinc-800"><b class="block mt-3">CAMISA 2</b><p class="ouro font-bold">R$ 120</p></div>
 </div>
-<p class="px-5 text-xs text-zinc-500">Arrasta pro lado pra ver as peças →</p>
 </section>
 
-<section class="px-5 py-20" style="background:linear-gradient(180deg,#07131f,#0d4d73)">
-<h2 class="text-5xl font-black leading-[.95]">SEM DESTINO.<br><span class="text-sky-300">SÓ ROTAÇÃO.</span></h2>
-<h3 class="text-4xl font-black mt-14 leading-tight">FEITO PRA REPETIR.<br>FEITO PRA MOVER.<br><span class="text-orange-400">FEITO PRA DURAR.</span></h3>
-<a href="https://wa.me/5596984164321" class="inline-block mt-8 bg-orange-500 font-bold px-8 py-4 rounded-full">Chamar no WhatsApp</a>
-<p class="mt-16 font-black text-2xl">BoraHoje AP®</p>
+<section class="px-5 py-20 bg-black border-t border-zinc-900" style="background:radial-gradient(circle at 50% 0%,#26200d,#000 65%)">
+<h2 class="text-5xl font-black leading-[.95]">SEM DESTINO.<br><span class="ouro">SÓ ROTAÇÃO.</span></h2>
+<h3 class="text-4xl font-black mt-14 leading-tight">FEITO PRA REPETIR.<br>FEITO PRA MOVER.<br><span class="text-zinc-600">FEITO PRA DURAR.</span></h3>
+<a href="https://wa.me/5596984164321" class="inline-block mt-8 bg-[#d4af37] text-black font-black px-8 py-4 rounded-full">Chamar no WhatsApp</a>
+<p class="mt-16 font-black text-2xl">BoraHoje <span class="ouro">AP®</span></p>
 </section>
 
 <script>
 function trocar(foto,nome,preco){
   var img=document.getElementById('pecaCentro');
-  img.style.transform='translateX(-50%) rotateY(90deg) scale(.85)';
+  img.style.transform='translateX(-50%) rotateY(95deg) scale(.82)';
+  img.style.opacity='.25';
   setTimeout(function(){
     img.src=foto;
     document.getElementById('nomeCentro').textContent=nome;
     document.getElementById('precoCentro').textContent=preco;
     document.getElementById('btnCentro').href='https://wa.me/5596984164321?text='+encodeURIComponent('Quero '+nome+' de '+preco);
     img.style.transform='translateX(-50%) rotateY(0deg) scale(1)';
-  },320);
+    img.style.opacity='1';
+  },340);
 }
 
 var caixa=document.getElementById('cilindro');
 var cena=new THREE.Scene();
+cena.fog=new THREE.Fog(0x000000,9,17);
 var camera=new THREE.PerspectiveCamera(42,caixa.clientWidth/caixa.clientHeight,.1,100);
-camera.position.set(0,.4,10.5);
+camera.position.set(0,.5,10.2);
 var render=new THREE.WebGLRenderer({alpha:true,antialias:true});
 render.setSize(caixa.clientWidth,caixa.clientHeight);
 render.setPixelRatio(Math.min(window.devicePixelRatio,2));
 caixa.appendChild(render.domElement);
-cena.add(new THREE.AmbientLight(0xffffff,1.15));
+cena.add(new THREE.AmbientLight(0xffffff,1.05));
+var foco=new THREE.SpotLight(0xd4af37,180,30,.55,.6);
+foco.position.set(0,7,6);cena.add(foco);
 
 var cilindro=new THREE.Group();
-cilindro.rotation.x=.08;
-cena.add(cilindro);
+var reflexo=new THREE.Group();
+reflexo.scale.y=-1;
+reflexo.position.y=-3.55;
+cena.add(cilindro);cena.add(reflexo);
+
 var fotos=['kit3.jpg','bermuda.jpg','camisa1.jpg','camisa2.jpg','kit3.jpg','bermuda.jpg','camisa1.jpg','camisa2.jpg'];
 var carregador=new THREE.TextureLoader();
 fotos.forEach(function(foto,i){
   carregador.load(foto,function(textura){
     textura.colorSpace=THREE.SRGBColorSpace;
-    var plano=new THREE.Mesh(
-      new THREE.PlaneGeometry(2.15,3.1,24,1),
-      new THREE.MeshBasicMaterial({map:textura,side:THREE.DoubleSide})
-    );
-    var pos=plano.geometry.attributes.position;
-    for(var v=0;v<pos.count;v++){
-      var x=pos.getX(v), ang=x/3.1;
-      pos.setX(v,Math.sin(ang)*3.1);
-      pos.setZ(v,(Math.cos(ang)-1)*3.1);
-    }
-    plano.geometry.computeVertexNormals();
-    var a=i/fotos.length*Math.PI*2;
-    plano.position.set(Math.sin(a)*3.1,0,Math.cos(a)*3.1);
-    plano.rotation.y=a;
-    cilindro.add(plano);
+    textura.anisotropy=8;
+    [1,.16].forEach(function(opacidade,indice){
+      var geo=new THREE.PlaneGeometry(1.98,3.05,28,1);
+      var pos=geo.attributes.position;
+      for(var v=0;v<pos.count;v++){
+        var x=pos.getX(v),ang=x/2.62;
+        pos.setX(v,Math.sin(ang)*2.62);
+        pos.setZ(v,(Math.cos(ang)-1)*2.62);
+      }
+      geo.computeVertexNormals();
+      var plano=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:textura,side:THREE.DoubleSide,transparent:indice==1,opacity:opacidade}));
+      var a=i/fotos.length*Math.PI*2;
+      plano.position.set(Math.sin(a)*2.62,0,Math.cos(a)*2.62);
+      plano.rotation.y=a;
+      (indice==0?cilindro:reflexo).add(plano);
+    });
   });
 });
 
-var velocidade=.006,arrastando=false,ultimoX=0;
+var anel=new THREE.Mesh(
+  new THREE.TorusGeometry(2.68,.025,10,120),
+  new THREE.MeshBasicMaterial({color:0xd4af37})
+);
+anel.rotation.x=Math.PI/2;anel.position.y=-1.62;cena.add(anel);
+var anel2=anel.clone();anel2.position.y=1.62;cena.add(anel2);
+
+var pontosGeo=new THREE.BufferGeometry();
+var pontos=[];
+for(var p=0;p<260;p++)pontos.push((Math.random()-.5)*13,(Math.random()-.5)*8,(Math.random()-.5)*5);
+pontosGeo.setAttribute('position',new THREE.Float32BufferAttribute(pontos,3));
+var particulas=new THREE.Points(pontosGeo,new THREE.PointsMaterial({color:0xd4af37,size:.035,transparent:true,opacity:.75}));
+cena.add(particulas);
+
+var velocidade=.007,arrastando=false,ultimoX=0,alvoX=0,alvoY=0;
 caixa.addEventListener('pointerdown',function(e){arrastando=true;ultimoX=e.clientX});
 window.addEventListener('pointerup',function(){arrastando=false});
 window.addEventListener('pointermove',function(e){
+  alvoX=(e.clientX/window.innerWidth-.5)*.35;
+  alvoY=(e.clientY/window.innerHeight-.5)*.22;
   if(!arrastando)return;
-  velocidade=(e.clientX-ultimoX)*.00045;
-  cilindro.rotation.y+=velocidade*8;
+  velocidade=(e.clientX-ultimoX)*.0005;
+  cilindro.rotation.y+=velocidade*9;
   ultimoX=e.clientX;
 });
+
 function animar(){
   requestAnimationFrame(animar);
-  if(!arrastando){cilindro.rotation.y+=velocidade;velocidade+=(0.006-velocidade)*.02}
-  cilindro.position.y=Math.sin(Date.now()*.0012)*.14;
+  if(!arrastando){cilindro.rotation.y+=velocidade;velocidade+=(0.007-velocidade)*.025}
+  reflexo.rotation.y=cilindro.rotation.y;
+  var flutua=Math.sin(Date.now()*.0012)*.13;
+  cilindro.position.y=flutua;
+  reflexo.position.y=-3.55-flutua;
+  cilindro.rotation.x+=((.07+alvoY)-cilindro.rotation.x)*.05;
+  reflexo.rotation.x=-cilindro.rotation.x;
+  camera.position.x+=(alvoX*2-camera.position.x)*.04;
+  camera.lookAt(0,0,0);
+  particulas.rotation.y+=.0007;
+  anel.rotation.z+=.003;anel2.rotation.z-=.003;
   render.render(cena,camera);
 }
 animar();
