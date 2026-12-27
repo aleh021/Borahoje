@@ -7,76 +7,85 @@
 <title>BoraHoje AP - Loja</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#050505;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
-.serif{font-family:Georgia,serif}
-#entradaBH{position:fixed;inset:0;background:#000;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s}
-#nomeBH{color:#fff;font-size:16vw;text-align:center;line-height:.9;margin:0;opacity:0;font-family:Georgia,serif}
-#nomeBH.on{opacity:1;animation:pulso 1s infinite}
-@keyframes pulso{0%,100%{scale:1}50%{scale:1.06}}
-#btnBH{background:#fff;color:#000;border:0;padding:16px 40px;font-size:20px;font-weight:900;border-radius:50px;margin-top:25px}
-#pularBH{position:absolute;bottom:25px;right:20px;background:none;border:0;color:#fff;opacity:0}
-.gigante{position:absolute;inset:40px 0 auto;text-align:center;font-size:24vw;line-height:.8;color:#1b1b1b;font-weight:900;letter-spacing:-.06em;animation:subir 1.2s both}
-@keyframes subir{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
-@keyframes flutuar{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-16px) rotate(1deg)}}
-.flutua{animation:flutuar 3.5s ease-in-out infinite;filter:drop-shadow(0 25px 45px rgba(255,255,255,.28))}
-.revela{opacity:0;transform:translateY(45px);transition:.8s}.revela.on{opacity:1;transform:none}
-.card{background:#101010;border:1px solid #262626;border-radius:26px;overflow:hidden}
-.letreiro{display:flex;gap:35px;white-space:nowrap;animation:anda 14s linear infinite;color:#333;font-size:42px}
-@keyframes anda{to{transform:translateX(-50%)}}
+body{margin:0;background:#e8e8e8;color:#000;font-family:Arial,sans-serif;overflow-x:hidden}
+.gigante{font-size:17vw;line-height:.82;font-weight:900;letter-spacing:-.06em;text-align:center}
+.estrela{font-size:90px;line-height:1;filter:drop-shadow(0 10px 15px rgba(0,0,0,.4));animation:gira 7s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.cubo{position:absolute;width:34px;height:34px;background:linear-gradient(135deg,#ff1a1a,#700000);border:2px solid #000;transition:all 1.4s cubic-bezier(.2,.9,.2,1);z-index:5}
+.cubo.preto{background:linear-gradient(135deg,#444,#000)}
+.corrente{position:fixed;left:-20%;width:140%;font-size:42px;letter-spacing:-8px;white-space:nowrap;z-index:50;pointer-events:none;transform:rotate(-14deg);filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
+.revela{opacity:0;transform:translateY(50px) rotate(-1deg);transition:.8s}.revela.on{opacity:1;transform:none}
+.card{background:#111;border:1px solid #333;border-radius:8px;overflow:hidden;color:#fff}
 </style>
 </head>
 <body>
 
-<div id="entradaBH">
-<video id="videoBH" src="entrada.mp4" playsinline loop style="position:absolute;width:1px;height:1px;opacity:0"></video>
-<h1 id="nomeBH">BoraHoje<br>AP</h1>
-<button id="btnBH" onclick="entrarBH()">▶ ENTRAR</button>
-<button id="pularBH" onclick="fecharBH()">pular ›</button>
-</div>
+<div id="corrente" class="corrente" style="top:65%">⛓️⛓️⛓️⛓️⛓️⛓️⛓️⛓️⛓️⛓️⛓️⛓️⛓️⛓️⛓️⛓️⛓️⛓️</div>
 
-<header class="flex justify-between items-center px-5 py-5 max-w-5xl mx-auto">
-<b class="serif text-2xl">BoraHoje AP</b>
-<a href="https://wa.me/5596984164321" class="bg-white text-black px-4 py-2 rounded-full font-bold text-sm">WhatsApp</a>
+<header class="flex justify-between px-5 py-4 text-xs font-bold">
+<span>■ BoraHoje AP</span><span>LOJA&nbsp;&nbsp; PEÇAS&nbsp;&nbsp; CONTATO</span>
+<a href="https://wa.me/5596984164321" class="bg-black text-white px-3 py-1 rounded-full">WhatsApp</a>
 </header>
 
-<section class="relative text-center px-4 pt-4 pb-14 max-w-5xl mx-auto">
-<p class="tracking-[.45em] text-xs text-zinc-400">NOVA COLEÇÃO</p>
-<div class="relative mt-5">
-<h1 class="gigante serif">Estilo</h1>
-<img src="kit3.jpg" class="flutua relative z-10 w-72 h-96 object-cover rounded-[34px] mx-auto mt-16">
-<div class="relative z-20 bg-white text-black rounded-2xl px-5 py-3 inline-block -mt-9 shadow-2xl">
-<p class="text-xs">Kit Principal</p><p class="text-3xl font-black">R$ 350</p>
+<section class="relative px-4 pt-2 pb-8 overflow-hidden">
+<div class="flex justify-between text-xs font-bold">
+<p class="w-32">ROUPA QUE<br>TU SENTE<br>NO CORPO.</p>
+<p class="text-right">100%<br><span class="text-2xl">ESTILO</span></p>
 </div>
+
+<div id="palco" class="relative h-[430px] max-w-md mx-auto">
+<div class="absolute inset-0 flex items-center justify-center"><span class="estrela">✦</span></div>
+<img src="kit3.jpg" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-64 object-cover border-4 border-black z-10 shadow-2xl">
+<div class="absolute right-0 bottom-16 z-20 bg-red-600 text-white px-4 py-2 font-black rotate-[-4deg]">KIT<br>R$ 350</div>
 </div>
-<p class="text-zinc-400 mt-6">O kit principal da loja, peça em destaque.</p>
-<a href="https://wa.me/5596984164321?text=Quero%20o%20Kit%20de%20R$350" class="block max-w-sm mx-auto mt-5 bg-white text-black font-black py-4 rounded-full">Comprar agora</a>
+
+<h1 class="gigante -mt-10">BORA<br>HOJE</h1>
+<a href="https://wa.me/5596984164321?text=Quero%20o%20Kit%20de%20R$350" class="block w-max mx-auto mt-5 bg-black text-white font-bold px-7 py-3 rounded-full">Comprar o kit ●</a>
+<p class="text-center text-xs mt-3 text-zinc-600">Desce a página e olha a corrente ⛓️</p>
 </section>
 
-<div class="overflow-hidden border-y border-zinc-800 py-3"><div class="letreiro serif"><span>ESTILO ✦ KIT ✦ NOVO ✦ ESTILO ✦ KIT ✦ NOVO ✦</span><span>ESTILO ✦ KIT ✦ NOVO ✦ ESTILO ✦ KIT ✦ NOVO ✦</span></div></div>
+<section class="bg-zinc-900 text-white px-4 py-16">
+<p class="text-xs tracking-widest text-zinc-400">CADA PEÇA É UM MOMENTO.</p>
+<h2 class="text-5xl font-black leading-none mt-3">PEÇAS<br>EM DESTAQUE</h2>
 
-<section class="px-4 py-14 grid gap-5 max-w-md mx-auto">
-<h2 class="serif text-4xl text-center revela">Outras peças</h2>
+<div class="grid gap-5 max-w-md mx-auto mt-10">
+<div class="card revela"><img src="bermuda.jpg" class="w-full h-80 object-cover"><div class="p-5 flex justify-between items-center"><div><b>BERMUDA</b><p class="text-zinc-400">R$ 150</p></div><a href="https://wa.me/5596984164321?text=Quero%20a%20Bermuda%20de%20R$150" class="bg-red-600 px-5 py-3 rounded-full font-bold">Quero</a></div></div>
 
-<div class="card revela"><img src="bermuda.jpg" class="w-full h-80 object-cover"><div class="p-5 flex justify-between items-center"><div><b>Bermuda</b><p class="text-zinc-400">R$ 150</p></div><a class="bg-green-500 px-5 py-3 rounded-full font-bold" href="https://wa.me/5596984164321?text=Quero%20a%20Bermuda%20de%20R$150">Quero</a></div></div>
+<div class="card revela"><img src="camisa1.jpg" class="w-full h-80 object-cover"><div class="p-5 flex justify-between items-center"><div><b>CAMISA 1</b><p class="text-zinc-400">R$ 120</p></div><a href="https://wa.me/5596984164321?text=Quero%20a%20Camisa%201%20de%20R$120" class="bg-red-600 px-5 py-3 rounded-full font-bold">Quero</a></div></div>
 
-<div class="card revela"><img src="camisa1.jpg" class="w-full h-80 object-cover"><div class="p-5 flex justify-between items-center"><div><b>Camisa 1</b><p class="text-zinc-400">R$ 120</p></div><a class="bg-green-500 px-5 py-3 rounded-full font-bold" href="https://wa.me/5596984164321?text=Quero%20a%20Camisa%201%20de%20R$120">Quero</a></div></div>
-
-<div class="card revela"><img src="camisa2.jpg" class="w-full h-80 object-cover"><div class="p-5 flex justify-between items-center"><div><b>Camisa 2</b><p class="text-zinc-400">R$ 120</p></div><a class="bg-green-500 px-5 py-3 rounded-full font-bold" href="https://wa.me/5596984164321?text=Quero%20a%20Camisa%202%20de%20R$120">Quero</a></div></div>
+<div class="card revela"><img src="camisa2.jpg" class="w-full h-80 object-cover"><div class="p-5 flex justify-between items-center"><div><b>CAMISA 2</b><p class="text-zinc-400">R$ 120</p></div><a href="https://wa.me/5596984164321?text=Quero%20a%20Camisa%202%20de%20R$120" class="bg-red-600 px-5 py-3 rounded-full font-bold">Quero</a></div></div>
+</div>
 </section>
 
-<section class="px-4 pb-16 max-w-md mx-auto grid gap-4 text-center">
-<div class="card p-6 revela"><p class="text-3xl">★★★★★</p><b>Qualidade de verdade</b><p class="text-zinc-400 mt-2">Peça bonita, confortável e pronta pra sair.</p></div>
-<div class="card p-6 revela"><p class="text-3xl">⚡</p><b>Pedido rápido</b><p class="text-zinc-400 mt-2">Apertou no botão, já chama direto no WhatsApp.</p></div>
+<section class="px-5 py-20 text-white" style="background:linear-gradient(180deg,#1a0000,#c40000)">
+<p class="text-6xl">✦</p>
+<h2 class="text-5xl font-black leading-none mt-4">BORA FAZER<br>UM LOOK QUE<br>O POVO QUER<br>TOCAR.</h2>
+<a href="https://wa.me/5596984164321" class="inline-block mt-8 bg-black text-white font-bold px-7 py-4 rounded-full">Chamar no WhatsApp ●</a>
+<p class="mt-14 font-black text-2xl">BoraHoje AP</p>
 </section>
-
-<footer class="text-center py-14 border-t border-zinc-800" style="box-shadow:0 -30px 80px rgba(255,255,255,.08)">
-<p class="serif text-5xl">BoraHoje AP</p>
-<p class="text-zinc-500 mt-3">Estilo que chama atenção</p>
-</footer>
 
 <script>
-function fecharBH(){var e=document.getElementById('entradaBH'),v=document.getElementById('videoBH');e.style.opacity='0';setTimeout(function(){e.remove();v.pause()},600)}
-function entrarBH(){document.getElementById('btnBH').remove();document.getElementById('pularBH').style.opacity='1';document.getElementById('videoBH').play();document.getElementById('nomeBH').classList.add('on');setTimeout(fecharBH,7000)}
+var palco=document.getElementById('palco');
+for(var i=0;i<28;i++){
+  var c=document.createElement('div');
+  c.className='cubo'+(i%3==0?' preto':'');
+  c.style.left=Math.random()*100+'%';
+  c.style.top=Math.random()*100+'%';
+  c.style.transform='rotate('+Math.random()*360+'deg) scale(.4)';
+  palco.appendChild(c);
+  (function(c,i){
+    setTimeout(function(){
+      var a=i/28*Math.PI*2;
+      c.style.left=(50+Math.cos(a)*42)+'%';
+      c.style.top=(50+Math.sin(a)*42)+'%';
+      c.style.transform='rotate('+(i*35)+'deg) scale(1)';
+    },350+i*45);
+  })(c,i);
+}
+window.addEventListener('scroll',function(){
+  var y=window.scrollY;
+  document.getElementById('corrente').style.transform='rotate(-14deg) translateX('+(-y*.35)+'px)';
+});
 var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})});
 document.querySelectorAll('.revela').forEach(function(el){obs.observe(el)});
 </script>
