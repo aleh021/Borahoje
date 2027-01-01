@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAISON NOIR | Coleção</title>
+<title>Borahoje AP | Coleção</title>
 <meta name="description" content="Moda premium em preto e vermelho. Pix com desconto e troca facilitada.">
 <style>
 :root{--red:#c1121f;--red2:#ff2233;--bg:#040404;--line:rgba(255,255,255,.1)}
@@ -13,6 +13,8 @@ body{font-family:"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:#f
 ::selection{background:var(--red);color:#fff}
 #silk{position:fixed;inset:0;width:100%;height:100%;z-index:0;transition:opacity .6s}
 .vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.85) 100%)}
+#fogos{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#conta{margin-top:20px;letter-spacing:3px;font-size:14px;color:#f5c542}
 main,header,footer{position:relative;z-index:2}
 header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;transition:.5s}
 header.scr{background:rgba(4,4,4,.82);backdrop-filter:blur(16px);padding:14px 5vw;border-bottom:1px solid var(--line)}
@@ -24,7 +26,7 @@ nav a:hover{color:#fff}
 .bag{background:none;border:1px solid var(--red2);color:#fff;padding:10px 22px;letter-spacing:3px;font-size:11px;cursor:pointer;transition:.4s}
 .bag:hover{background:var(--red)}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 5vw 80px}
-.kicker{font-size:12px;letter-spacing:8px;color:#fff;opacity:0;animation:up 1.4s .3s forwards}
+.kicker{font-size:12px;letter-spacing:8px;color:#f5c542;opacity:0;animation:up 1.4s .3s forwards}
 .hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(52px,11vw,170px);line-height:.92;letter-spacing:-3px;margin-top:24px;opacity:0;animation:up 1.6s .5s forwards;text-shadow:0 10px 60px rgba(0,0,0,.6)}
 .hero h1 i{color:var(--red2)}
 .hero p{margin-top:28px;color:#ddd;font-size:clamp(14px,1.6vw,18px);max-width:480px;line-height:1.7;opacity:0;animation:up 1.4s .9s forwards}
@@ -99,15 +101,17 @@ footer a{color:#aaa;text-decoration:none;margin:0 16px;font-size:12px;letter-spa
 footer a:hover{color:var(--red2)}
 footer small{display:block;margin-top:30px;color:#555;letter-spacing:2px;font-size:11px}
 @media(max-width:800px){nav a{display:none}.box{grid-template-columns:1fr}.ben div{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:500px){header .logo{font-size:17px;letter-spacing:4px;white-space:nowrap}.bag{padding:10px 12px;letter-spacing:2px;white-space:nowrap}}
 </style>
 </head>
 <body>
 
 <canvas id="silk"></canvas>
 <div class="vig"></div>
+<canvas id="fogos"></canvas>
 
 <header id="hd">
-  <div class="logo">MAISON <b>NOIR</b></div>
+  <div class="logo">BORAHOJE <b>AP</b></div>
   <nav>
     <a href="#catalogo">COLEÇÃO</a>
     <a href="#manifesto">MARCA</a>
@@ -117,9 +121,10 @@ footer small{display:block;margin-top:30px;color:#555;letter-spacing:2px;font-si
 
 <main>
   <div class="hero">
-    <span class="kicker">COLEÇÃO 2027</span>
+    <span class="kicker">✨ FELIZ ANO NOVO ✨ COLEÇÃO 2027</span>
     <h1>Vista o que<br>ninguém <i>ousa.</i></h1>
     <p>Peças exclusivas, corte impecável e presença que domina qualquer ambiente.</p>
+    <div id="conta"></div>
     <a class="cta" href="#catalogo">EXPLORAR COLEÇÃO</a>
     <div class="scroll">ROLE ↓</div>
   </div>
@@ -190,13 +195,14 @@ footer small{display:block;margin-top:30px;color:#555;letter-spacing:2px;font-si
   <button class="comprar sec" onclick="fecharCarrinho()">CONTINUAR COMPRANDO</button>
 </div>
 
-<a class="zap" href="https://wa.me/5500000000000" target="_blank">💬</a>
+<a class="zap" href="https://wa.me/5596984164321" target="_blank">💬</a>
 
 <footer>
-  <div class="logo">MAISON <b>NOIR</b></div>
+  <div class="logo">BORAHOJE <b>AP</b></div>
   <a href="https://instagram.com/seuinstagram" target="_blank">INSTAGRAM</a>
-  <a href="https://wa.me/5500000000000" target="_blank">WHATSAPP</a>
-  <small>© 2027 MAISON NOIR. TODOS OS DIREITOS RESERVADOS.</small>
+  <a href="https://wa.me/5596984164321" target="_blank">WHATSAPP</a>
+  <a href="mailto:alerrandros992@gmail.com">E-MAIL</a>
+  <small>© 2027 BORAHOJE AP. TODOS OS DIREITOS RESERVADOS.</small>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -279,14 +285,14 @@ footer small{display:block;margin-top:30px;color:#555;letter-spacing:2px;font-si
 })();
 
 /* ============ LOJA ============ */
-const NUMERO_ZAP="5500000000000"; // 55 + DDD + número
+const NUMERO_ZAP="5596984164321"; // 55 + DDD + número
 const produtos=[
-  {id:1,nome:"Camiseta Noir I",preco:89.9,cat:"camisetas",img:"IMG-20261227-WA2284.jpg",tam:["P","M","G","GG"],cor:["Preto","Branco"],tag:"NOVO"},
-  {id:2,nome:"Camiseta Noir II",preco:99.9,cat:"camisetas",img:"IMG-20261227-WA4930.jpg",tam:["P","M","G"],cor:["Preto","Cinza"],tag:"EXCLUSIVO"},
-  {id:3,nome:"Camiseta Noir III",preco:119.9,cat:"camisetas",img:"IMG-20261227-WA7514.jpg",tam:["M","G","GG"],cor:["Preto","Vinho"],tag:"LIMITADO"},
-  {id:4,nome:"Bermuda Noir",preco:79.9,cat:"bermudas",img:"bermuda1.jpg",tam:["P","M","G","GG"],cor:["Preto","Bege"],tag:"NOVO"}
+  {id:1,nome:"Camiseta I",preco:89.9,cat:"camisetas",img:"IMG-20261227-WA2284.jpg",tam:["P","M","G","GG"],cor:["Preto","Branco"],tag:"NOVO"},
+  {id:2,nome:"Camiseta II",preco:99.9,cat:"camisetas",img:"IMG-20261227-WA4930.jpg",tam:["P","M","G"],cor:["Preto","Cinza"],tag:"EXCLUSIVO"},
+  {id:3,nome:"Camiseta III",preco:119.9,cat:"camisetas",img:"IMG-20261227-WA7514.jpg",tam:["M","G","GG"],cor:["Preto","Vinho"],tag:"LIMITADO"},
+  {id:4,nome:"Bermuda",preco:79.9,cat:"bermudas",img:"bermuda1.jpg",tam:["P","M","G","GG"],cor:["Preto","Bege"],tag:"NOVO"}
 ];
-document.getElementById("mq").innerHTML=("Nova coleção<b>✦</b>Frete grátis<b>✦</b>Pix 5% off<b>✦</b>Edição limitada<b>✦</b>").repeat(10);
+document.getElementById("mq").innerHTML=("Feliz 2027<b>✦</b>Frete grátis<b>✦</b>Pix 5% off<b>✦</b>Edição limitada<b>✦</b>").repeat(10);
 const hd=document.getElementById("hd");
 addEventListener("scroll",()=>hd.classList.toggle("scr",scrollY>40));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.12});
@@ -350,6 +356,44 @@ function finalizar(){
   window.open(`https://wa.me/${NUMERO_ZAP}?text=${m}`,"_blank");
 }
 render();atualizar();observar();
+</script>
+<script>
+/* ============ ANO NOVO ============ */
+(function(){
+  const conta=document.getElementById("conta"),virada=new Date(2027,0,1);
+  function contar(){
+    const s=Math.floor((virada-new Date())/1000);
+    if(s<=0){conta.textContent="🎆 FELIZ 2027! 🎆";return}
+    const d=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;
+    conta.textContent="FALTAM "+(d?d+"d ":"")+h+"h "+m+"min "+s%60+"s PARA 2027";
+  }
+  contar();setInterval(contar,1000);
+
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const c=document.getElementById("fogos"),x=c.getContext("2d");
+  const ajustar=()=>{c.width=innerWidth;c.height=innerHeight};
+  ajustar();addEventListener("resize",ajustar);
+  let p=[];
+  setInterval(()=>{
+    if(document.hidden)return;
+    const px=Math.random()*c.width,py=Math.random()*c.height*.5;
+    const cor=["#f5c542","#ff2233","#fff"][Math.floor(Math.random()*3)];
+    for(let i=0;i<50;i++){
+      const a=Math.random()*6.28,v=Math.random()*3+1;
+      p.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:1,cor});
+    }
+  },1100);
+  (function loop(){
+    x.clearRect(0,0,c.width,c.height);
+    p=p.filter(q=>q.t>0);
+    p.forEach(q=>{
+      q.x+=q.vx;q.y+=q.vy;q.vy+=.03;q.t-=.014;
+      x.globalAlpha=Math.max(q.t,0);x.fillStyle=q.cor;
+      x.fillRect(q.x,q.y,2.5,2.5);
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
 </script>
 </body>
 </html>
