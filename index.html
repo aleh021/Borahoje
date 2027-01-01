@@ -1,158 +1,187 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="google-site-verification" content="gHJN4CAaV1c2dy8ix186tphvFztJ86tQAf8QeiOBz54" />
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BoraHoje AP - Black Premium</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MINHA LOJA | Streetwear</title>
+<meta name="description" content="Roupas com estilo. Frete, parcelamento e troca facilitada.">
 <style>
-body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
-.gigante{font-size:20vw;line-height:.8;font-weight:900;letter-spacing:-.05em;font-style:italic}
-.ouro{color:#d4af37}
-.revela{opacity:0;transform:translateY(55px);transition:.9s}.revela.on{opacity:1;transform:none}
-.semBarra::-webkit-scrollbar{display:none}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:#fff;color:#111}
+header{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid #eee;z-index:10}
+.logo{font-weight:900;letter-spacing:3px;font-size:20px}
+header button{background:#111;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}
+.hero{height:70vh;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url(IMG-20261227-WA2284.jpg) center/cover;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.hero h1{font-size:clamp(32px,7vw,72px);font-weight:900}
+.hero a{margin-top:20px;background:#fff;color:#111;padding:14px 28px;border-radius:40px;text-decoration:none;font-weight:700}
+.faixa{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;background:#111;color:#fff;padding:14px;font-size:14px}
+section{padding:40px 24px;max-width:1200px;margin:auto}
+h2{font-size:28px;margin-bottom:20px}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.filtros button,.filtros select{padding:10px 16px;border:1px solid #ddd;background:#fff;border-radius:30px;cursor:pointer}
+.filtros button.ativo{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.card{cursor:pointer;transition:.3s}
+.card:hover{transform:translateY(-6px)}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#f2f2f2}
+.card h3{margin-top:10px;font-size:16px}
+.card p{font-weight:700;margin-top:4px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:20;align-items:center;justify-content:center;padding:16px}
+.modal.aberto{display:flex}
+.modal .box{background:#fff;border-radius:16px;max-width:820px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px;max-height:90vh;overflow:auto}
+.modal img{width:100%;border-radius:12px;transition:transform .3s}
+.modal img:hover{transform:scale(1.6)}
+.opcoes{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.opcoes button{padding:8px 14px;border:1px solid #ccc;background:#fff;border-radius:8px;cursor:pointer}
+.opcoes button.ativo{background:#111;color:#fff}
+.comprar{width:100%;background:#16a34a;color:#fff;border:0;padding:16px;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
+.carrinho{position:fixed;top:0;right:-420px;width:400px;max-width:100%;height:100%;background:#fff;z-index:30;padding:20px;transition:.4s;box-shadow:-4px 0 20px rgba(0,0,0,.2);overflow:auto}
+.carrinho.aberto{right:0}
+.item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
+.carrinho input{width:100%;padding:10px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
+.zap{position:fixed;bottom:20px;right:20px;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:15}
+footer{background:#111;color:#fff;text-align:center;padding:30px;margin-top:40px}
+footer a{color:#fff;margin:0 10px}
+@media(max-width:700px){.modal .box{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<section class="relative overflow-hidden" style="background:radial-gradient(circle at 50% 32%,#2b2b2b,#000 68%)">
-<header class="flex justify-between px-5 py-4 text-[11px] font-bold relative z-20 tracking-widest">
-<span>BORAHOJE <span class="ouro">AP®</span></span><span class="text-zinc-400">BLACK PREMIUM</span>
-<a href="https://wa.me/5596984164321" class="bg-[#d4af37] text-black px-3 py-1 rounded-full">WhatsApp</a>
+<header>
+  <div class="logo">MINHA LOJA</div>
+  <button onclick="abrirCarrinho()">Carrinho (<span id="qtd">0</span>)</button>
 </header>
-<div class="relative h-[560px]">
-<h1 class="gigante absolute inset-x-0 top-10 text-center z-0 text-zinc-800">BORA</h1>
-<div id="cilindro" class="absolute inset-0 z-10" style="touch-action:pan-y"></div>
-<h1 class="gigante absolute inset-x-0 top-[315px] text-center z-20 pointer-events-none" style="-webkit-text-stroke:2px #d4af37;color:transparent">HOJE</h1>
-<p class="absolute bottom-5 inset-x-0 text-center text-[11px] tracking-[.35em] text-zinc-500 z-20">ARRASTA PRA GIRAR</p>
+
+<div class="hero">
+  <h1>Coleção Nova</h1>
+  <p>Estilo de rua, qualidade de sobra.</p>
+  <a href="#catalogo">Ver coleção</a>
 </div>
+
+<div class="faixa">
+  <span>🚚 Frete grátis acima de R$ 299</span>
+  <span>💳 Até 6x sem juros</span>
+  <span>🔁 Troca fácil em 30 dias</span>
+  <span>⚡ Pix com 5% de desconto</span>
+</div>
+
+<section id="catalogo">
+  <h2>Catálogo</h2>
+  <div class="filtros">
+    <button class="ativo" onclick="filtrarCat('todas',this)">Todas</button>
+    <button onclick="filtrarCat('camisetas',this)">Camisetas</button>
+    <button onclick="filtrarCat('bermudas',this)">Bermudas</button>
+    <select id="preco" onchange="render()">
+      <option value="0">Qualquer preço</option>
+      <option value="100">Até R$ 100</option>
+      <option value="200">Até R$ 200</option>
+      <option value="400">Até R$ 400</option>
+    </select>
+    <select id="tamanho" onchange="render()">
+      <option value="">Todos tamanhos</option>
+      <option>P</option><option>M</option><option>G</option><option>GG</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
 </section>
 
-<section class="px-5 py-16 bg-black border-t border-zinc-900">
-<p class="ouro text-xs tracking-[.4em] font-bold">PEÇA PRINCIPAL</p>
-<h2 class="text-5xl font-black leading-[.9] mt-3 revela">KIT COM<br>3 BERMUDAS</h2>
-<div class="relative mt-6 revela">
-<img src="IMG-20261227-WA2284.jpg" class="relative w-full h-[430px] object-contain">
-<div class="absolute right-2 bottom-4 bg-black/85 border border-[#d4af37] px-4 py-2 rounded-xl">
-<p class="text-[10px] tracking-widest text-zinc-400">KIT</p><p class="text-2xl font-black ouro">R$ 350</p>
+<div class="modal" id="modal" onclick="if(event.target===this)fechar()">
+  <div class="box">
+    <div><img id="mImg" alt=""></div>
+    <div>
+      <h2 id="mNome"></h2>
+      <p id="mPreco" style="font-size:22px;font-weight:800"></p>
+      <p style="margin-top:10px">Tamanho</p>
+      <div class="opcoes" id="mTam"></div>
+      <p>Cor</p>
+      <div class="opcoes" id="mCor"></div>
+      <button class="comprar" onclick="add()">COMPRAR AGORA</button>
+      <p style="margin-top:16px;font-size:13px;color:#666">Combina com: <span id="mCombina"></span></p>
+    </div>
+  </div>
 </div>
-</div>
-<a href="https://wa.me/5596984164321?text=Quero%20o%20Kit%20de%20R$350" class="block text-center bg-[#d4af37] text-black font-black py-4 rounded-full mt-6">Comprar o kit</a>
-</section>
 
-<section class="px-5 py-16 bg-zinc-950 border-t border-zinc-900">
-<p class="ouro text-xs tracking-[.4em] font-bold">BORAHOJE AP</p>
-<h2 class="text-5xl font-black leading-[.9] mt-2">SISTEMA<br>DE ROTAÇÃO</h2>
-<p class="text-zinc-500 text-sm mt-3">Aperta numa peça e ela vem pro centro girando.</p>
-<div class="relative h-[450px] mt-8" style="perspective:1000px">
-<img id="pecaCentro" src="IMG-20261227-WA2284.jpg" class="absolute left-1/2 top-0 w-60 h-80 object-contain transition-all duration-700" style="transform:translateX(-50%)">
-<img src="IMG-20261227-WA7514.jpg" class="absolute left-0 top-20 w-24 h-40 object-contain opacity-40 -rotate-6">
-<img src="IMG-20261227-WA4930.jpg" class="absolute right-0 top-20 w-24 h-40 object-contain opacity-40 rotate-6">
-<div class="absolute bottom-0 inset-x-0 text-center">
-<b id="nomeCentro" class="text-2xl tracking-widest">KIT</b>
-<p id="precoCentro" class="ouro font-black text-xl">R$ 350</p>
+<div class="carrinho" id="carrinho">
+  <h2>Seu carrinho</h2>
+  <div id="itens"></div>
+  <p style="margin-top:12px"><b>Subtotal: <span id="sub">R$ 0,00</span></b></p>
+  <input id="cep" placeholder="Digite seu CEP" maxlength="9" oninput="frete()">
+  <p id="freteTxt" style="font-size:13px"></p>
+  <select id="pag" style="width:100%;padding:10px;margin:8px 0" onchange="totais()">
+    <option value="pix">Pix (5% off)</option>
+    <option value="cartao">Cartão até 6x</option>
+  </select>
+  <p><b>Total: <span id="total">R$ 0,00</span></b></p>
+  <button class="comprar" onclick="finalizar()">FINALIZAR PELO WHATSAPP</button>
+  <button class="comprar" style="background:#999" onclick="fecharCarrinho()">Continuar comprando</button>
 </div>
-</div>
-<div class="grid grid-cols-4 gap-2 mt-4 text-center text-[11px] font-bold">
-<button onclick="trocar('IMG-20261227-WA2284.jpg','KIT','R$ 350')" class="bg-zinc-900 border border-zinc-800 py-3 rounded-lg">KIT</button>
-<button onclick="trocar('bermuda1.jpg','BERMUDA','R$ 150')" class="bg-zinc-900 border border-zinc-800 py-3 rounded-lg">BERMUDA</button>
-<button onclick="trocar('IMG-20261227-WA7514.jpg','CAMISA 1','R$ 120')" class="bg-zinc-900 border border-zinc-800 py-3 rounded-lg">CAMISA 1</button>
-<button onclick="trocar('IMG-20261227-WA4930.jpg','CAMISA 2','R$ 120')" class="bg-zinc-900 border border-zinc-800 py-3 rounded-lg">CAMISA 2</button>
-</div>
-<a id="btnCentro" href="https://wa.me/5596984164321?text=Quero%20o%20KIT%20de%20R$350" class="block text-center bg-[#d4af37] text-black font-black py-4 rounded-full mt-4">Comprar no WhatsApp</a>
-</section>
 
-<section class="bg-black py-16 overflow-hidden border-t border-zinc-900">
-<p class="ouro text-xs tracking-[.4em] font-bold px-5">NOVA COLEÇÃO</p>
-<h2 class="text-6xl font-black px-5 mt-2">COLEÇÃO<br><span class="text-zinc-700">BLACK</span></h2>
-<div class="flex gap-4 overflow-x-auto semBarra px-5 mt-8 pb-2">
-<div class="shrink-0 w-56"><img src="IMG-20261227-WA2284.jpg" class="w-56 h-72 object-contain"><b class="block mt-3">KIT</b><p class="ouro font-bold">R$ 350</p></div>
-<div class="shrink-0 w-56"><img src="bermuda1.jpg" class="w-56 h-72 object-contain"><b class="block mt-3">BERMUDA</b><p class="ouro font-bold">R$ 150</p></div>
-<div class="shrink-0 w-56"><img src="IMG-20261227-WA7514.jpg" class="w-56 h-72 object-contain"><b class="block mt-3">CAMISA 1</b><p class="ouro font-bold">R$ 120</p></div>
-<div class="shrink-0 w-56"><img src="IMG-20261227-WA4930.jpg" class="w-56 h-72 object-contain"><b class="block mt-3">CAMISA 2</b><p class="ouro font-bold">R$ 120</p></div>
-</div>
-</section>
+<a class="zap" href="https://wa.me/5500000000000" target="_blank">💬</a>
 
-<section class="px-5 py-20 border-t border-zinc-900" style="background:radial-gradient(circle at 50% 0%,#26200d,#000 65%)">
-<h2 class="text-5xl font-black leading-[.95]">SEM DESTINO.<br><span class="ouro">SÓ ROTAÇÃO.</span></h2>
-<h3 class="text-4xl font-black mt-14 leading-tight">FEITO PRA REPETIR.<br>FEITO PRA MOVER.<br><span class="text-zinc-600">FEITO PRA DURAR.</span></h3>
-<a href="https://wa.me/5596984164321" class="inline-block mt-8 bg-[#d4af37] text-black font-black px-8 py-4 rounded-full">Chamar no WhatsApp</a>
-<p class="mt-16 font-black text-2xl">BoraHoje <span class="ouro">AP®</span></p>
-</section>
+<footer>
+  <p>MINHA LOJA © 2026</p>
+  <p style="margin-top:10px"><a href="https://instagram.com/seuinstagram" target="_blank">Instagram</a><a href="https://wa.me/5500000000000" target="_blank">WhatsApp</a></p>
+</footer>
 
 <script>
-function trocar(foto,nome,preco){
-  var img=document.getElementById('pecaCentro');
-  img.style.transform='translateX(-50%) rotateY(95deg) scale(.82)';img.style.opacity='.25';
-  setTimeout(function(){
-    img.src=foto;
-    document.getElementById('nomeCentro').textContent=nome;
-    document.getElementById('precoCentro').textContent=preco;
-    document.getElementById('btnCentro').href='https://wa.me/5596984164321?text='+encodeURIComponent('Quero '+nome+' de '+preco);
-    img.style.transform='translateX(-50%) rotateY(0deg) scale(1)';img.style.opacity='1';
-  },340);
+const NUMERO_ZAP = "5500000000000"; // troque: 55 + DDD + número
+const produtos = [
+  {id:1,nome:"Camiseta 1",preco:89.9,cat:"camisetas",img:"IMG-20261227-WA2284.jpg",tam:["P","M","G","GG"],cor:["Preto","Branco"]},
+  {id:2,nome:"Camiseta 2",preco:99.9,cat:"camisetas",img:"IMG-20261227-WA4930.jpg",tam:["P","M","G"],cor:["Preto","Cinza"]},
+  {id:3,nome:"Camiseta 3",preco:119.9,cat:"camisetas",img:"IMG-20261227-WA7514.jpg",tam:["M","G","GG"],cor:["Preto","Azul"]},
+  {id:4,nome:"Bermuda",preco:79.9,cat:"bermudas",img:"bermuda1.jpg",tam:["P","M","G","GG"],cor:["Preto","Bege"]}
+];
+let cat="todas", atual=null, tamSel=null, corSel=null, carrinho=[], fretev=0;
+const R=v=>"R$ "+v.toFixed(2).replace(".",",");
+const carrinhoEl=document.getElementById("carrinho");
+
+function filtrarCat(c,b){cat=c;document.querySelectorAll(".filtros button").forEach(x=>x.classList.remove("ativo"));b.classList.add("ativo");render()}
+function render(){
+  const pmax=+document.getElementById("preco").value, t=document.getElementById("tamanho").value;
+  const lista=produtos.filter(p=>(cat==="todas"||p.cat===cat)&&(!pmax||p.preco<=pmax)&&(!t||p.tam.includes(t)));
+  document.getElementById("grid").innerHTML=lista.map(p=>`<div class="card" onclick="abrir(${p.id})"><img src="${p.img}" alt="${p.nome}" loading="lazy"><h3>${p.nome}</h3><p>${R(p.preco)}</p></div>`).join("")||"<p>Nada encontrado.</p>";
 }
-var caixa=document.getElementById('cilindro');
-var cena=new THREE.Scene();cena.fog=new THREE.Fog(0x000000,11,19);
-var camera=new THREE.PerspectiveCamera(42,caixa.clientWidth/caixa.clientHeight,.1,100);
-camera.position.set(0,.5,12.6);
-var render=new THREE.WebGLRenderer({alpha:true,antialias:true});
-render.setSize(caixa.clientWidth,caixa.clientHeight);
-render.setPixelRatio(Math.min(window.devicePixelRatio,2));
-caixa.appendChild(render.domElement);
-cena.add(new THREE.AmbientLight(0xffffff,1.1));
-var cilindro=new THREE.Group();var reflexo=new THREE.Group();
-reflexo.scale.y=-1;reflexo.position.y=-3.5;
-cena.add(cilindro);cena.add(reflexo);
-var fotos=['IMG-20261227-WA2284.jpg','bermuda1.jpg','IMG-20261227-WA7514.jpg','IMG-20261227-WA4930.jpg','IMG-20261227-WA2284.jpg','bermuda1.jpg','IMG-20261227-WA7514.jpg','IMG-20261227-WA4930.jpg'];
-var carregador=new THREE.TextureLoader();
-fotos.forEach(function(foto,i){
-  carregador.load(foto,function(textura){
-    textura.colorSpace=THREE.SRGBColorSpace;textura.anisotropy=8;
-    [1,.14].forEach(function(opacidade,indice){
-      var geo=new THREE.PlaneGeometry(1.95,2.75,28,1);
-      var pos=geo.attributes.position;
-      for(var v=0;v<pos.count;v++){var x=pos.getX(v),ang=x/2.55;pos.setX(v,Math.sin(ang)*2.55);pos.setZ(v,(Math.cos(ang)-1)*2.55)}
-      geo.computeVertexNormals();
-      var plano=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:textura,side:THREE.DoubleSide,transparent:true,opacity:opacidade}));
-      var a=i/fotos.length*Math.PI*2;
-      plano.position.set(Math.sin(a)*2.55,0,Math.cos(a)*2.55);plano.rotation.y=a;
-      (indice==0?cilindro:reflexo).add(plano);
-    });
-  });
-});
-var anel=new THREE.Mesh(new THREE.TorusGeometry(2.62,.022,10,120),new THREE.MeshBasicMaterial({color:0xd4af37}));
-anel.rotation.x=Math.PI/2;anel.position.y=-1.48;cena.add(anel);
-var anel2=anel.clone();anel2.position.y=1.48;cena.add(anel2);
-var pontosGeo=new THREE.BufferGeometry();var pontos=[];
-for(var p=0;p<240;p++)pontos.push((Math.random()-.5)*13,(Math.random()-.5)*8,(Math.random()-.5)*5);
-pontosGeo.setAttribute('position',new THREE.Float32BufferAttribute(pontos,3));
-var particulas=new THREE.Points(pontosGeo,new THREE.PointsMaterial({color:0xd4af37,size:.035,transparent:true,opacity:.7}));
-cena.add(particulas);
-var velocidade=.007,arrastando=false,ultimoX=0,alvoX=0,alvoY=0;
-caixa.addEventListener('pointerdown',function(e){arrastando=true;ultimoX=e.clientX});
-window.addEventListener('pointerup',function(){arrastando=false});
-window.addEventListener('pointermove',function(e){
-  alvoX=(e.clientX/window.innerWidth-.5)*.3;alvoY=(e.clientY/window.innerHeight-.5)*.2;
-  if(!arrastando)return;
-  velocidade=(e.clientX-ultimoX)*.0005;cilindro.rotation.y+=velocidade*9;ultimoX=e.clientX;
-});
-function animar(){
-  requestAnimationFrame(animar);
-  if(!arrastando){cilindro.rotation.y+=velocidade;velocidade+=(0.007-velocidade)*.025}
-  reflexo.rotation.y=cilindro.rotation.y;
-  var flutua=Math.sin(Date.now()*.0012)*.12;
-  cilindro.position.y=flutua;reflexo.position.y=-3.5-flutua;
-  cilindro.rotation.x+=((.07+alvoY)-cilindro.rotation.x)*.05;
-  reflexo.rotation.x=-cilindro.rotation.x;
-  camera.position.x+=(alvoX*2-camera.position.x)*.04;camera.lookAt(0,0,0);
-  particulas.rotation.y+=.0007;render.render(cena,camera);
+function abrir(id){
+  atual=produtos.find(p=>p.id===id);tamSel=atual.tam[0];corSel=atual.cor[0];
+  mImg.src=atual.img;mNome.textContent=atual.nome;mPreco.textContent=R(atual.preco);
+  mCombina.textContent=produtos.filter(p=>p.cat!==atual.cat).slice(0,2).map(p=>p.nome).join(" e ");
+  opcoes();modal.classList.add("aberto");
 }
-animar();
-var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})});
-document.querySelectorAll('.revela').forEach(function(el){obs.observe(el)});
+function opcoes(){
+  mTam.innerHTML=atual.tam.map(t=>`<button class="${t===tamSel?'ativo':''}" onclick="tamSel='${t}';opcoes()">${t}</button>`).join("");
+  mCor.innerHTML=atual.cor.map(c=>`<button class="${c===corSel?'ativo':''}" onclick="corSel='${c}';opcoes()">${c}</button>`).join("");
+}
+function fechar(){modal.classList.remove("aberto")}
+function add(){carrinho.push({...atual,t:tamSel,c:corSel});fechar();atualizar();abrirCarrinho()}
+function remover(i){carrinho.splice(i,1);atualizar()}
+function abrirCarrinho(){carrinhoEl.classList.add("aberto")}
+function fecharCarrinho(){carrinhoEl.classList.remove("aberto")}
+function atualizar(){
+  qtd.textContent=carrinho.length;
+  itens.innerHTML=carrinho.map((p,i)=>`<div class="item"><span>${p.nome}<br><small>${p.t} / ${p.c}</small></span><span>${R(p.preco)} <button onclick="remover(${i})">✕</button></span></div>`).join("")||"<p>Carrinho vazio.</p>";
+  frete();
+}
+function frete(){
+  const c=cep.value.replace(/\D/g,"");
+  const s=carrinho.reduce((a,p)=>a+p.preco,0);
+  if(c.length===8){fretev=s>=299?0:24.9;freteTxt.textContent=fretev?"Frete: "+R(fretev):"Frete grátis! 🎉";}
+  else{fretev=0;freteTxt.textContent="";}
+  totais();
+}
+function totais(){
+  const s=carrinho.reduce((a,p)=>a+p.preco,0);
+  sub.textContent=R(s);
+  let t=s+fretev;
+  if(pag.value==="pix")t*=0.95;
+  total.textContent=R(t);
+}
+function finalizar(){
+  if(!carrinho.length)return alert("Carrinho vazio.");
+  let m="Olá! Quero finalizar meu pedido:%0A"+carrinho.map(p=>`- ${p.nome} (${p.t}/${p.c}) ${R(p.preco)}`).join("%0A");
+  m+=`%0APagamento: ${pag.value}%0ACEP: ${cep.value}%0ATotal: ${total.textContent}`;
+  window.open(`https://wa.me/${NUMERO_ZAP}?text=${m}`,"_blank");
+}
+render();atualizar();
 </script>
 </body>
 </html>
