@@ -102,6 +102,11 @@ footer a:hover{color:var(--red2)}
 footer small{display:block;margin-top:30px;color:#555;letter-spacing:2px;font-size:11px}
 @media(max-width:800px){nav a{display:none}.box{grid-template-columns:1fr}.ben div{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:500px){header .logo{font-size:17px;letter-spacing:4px;white-space:nowrap}.bag{padding:10px 12px;letter-spacing:2px;white-space:nowrap}}
+.card img{animation:zoomfoto 7s ease-in-out infinite alternate}
+@keyframes zoomfoto{from{transform:scale(1)}to{transform:scale(1.12)}}
+.card .foto::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);animation:brilho 4.5s ease-in-out infinite}
+@keyframes brilho{0%,40%{left:-60%}100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.card img,.card .foto::before{animation:none}}
 </style>
 </head>
 <body>
